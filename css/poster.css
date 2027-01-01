@@ -1,0 +1,66 @@
+/* Poster khổ chuẩn 1080 x 1920, đúng số đo trong design/poster.html */
+
+.poster{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EEF2FC;color:#0B1A5C;font-family:'Be Vietnam Pro',Arial,sans-serif}
+.poster p,.poster h1,.poster h2{margin:0}
+
+.cham-bi{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle,#1841C2 32%,transparent 36%);background-size:12px 12px;-webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 100%);mask-image:linear-gradient(to bottom,transparent 8%,#000 100%)}
+
+/* 6 ảnh phụ: ảnh xám, phủ xanh, chấm bi */
+.anh-phu{position:absolute;animation:troi 9s ease-in-out infinite}
+.a1{left:-20px;top:236px;width:420px;height:424px;--nghieng:-4deg}
+.a2{left:680px;top:230px;width:420px;height:410px;--nghieng:3.5deg}
+.a3{left:-26px;top:640px;width:400px;height:450px;--nghieng:3deg}
+.a4{left:706px;top:620px;width:400px;height:470px;--nghieng:-3deg}
+.a5{left:24px;top:1060px;width:440px;height:370px;--nghieng:-3deg}
+.a6{left:620px;top:1060px;width:440px;height:370px;--nghieng:3deg}
+.a2,.a5{animation-duration:11s;animation-direction:reverse}
+.a3,.a6{animation-duration:13s}
+.khung{position:relative;box-sizing:border-box;width:100%;height:100%;border:10px solid #FFF;background:#FFF;transform:rotate(var(--nghieng));box-shadow:0 8px 26px rgba(11,26,92,.22)}
+.khung::before,.khung::after{content:"";position:absolute;inset:0;pointer-events:none}
+.khung::before{z-index:1;background:#1841C2;mix-blend-mode:screen}
+.khung::after{z-index:2;background-image:radial-gradient(circle,rgba(255,255,255,.62) 26%,transparent 30%);background-size:8px 8px}
+.o-anh{width:100%;height:100%;overflow:hidden}
+.o-anh img{display:block;width:100%;height:100%;object-fit:cover}
+.khung .o-anh{background:#A6B9E8;filter:grayscale(1) contrast(1.1)}
+.a2 .o-anh,.a4 .o-anh,.a6 .o-anh{background:#B9C8EE}
+
+/* Ảnh chính: giữ màu gốc, viền trắng chạy theo dáng người */
+.anh-chinh{position:absolute;left:260px;top:306px;width:560px;height:924px;filter:drop-shadow(9px 0 0 #FFF) drop-shadow(-9px 0 0 #FFF) drop-shadow(0 -9px 0 #FFF) drop-shadow(0 14px 22px rgba(11,26,92,.35));animation:nhap-nho 7s ease-in-out infinite}
+.anh-chinh .o-anh{background:#DCE5FB}
+.anh-chinh .o-anh.co-anh{background:none}
+.anh-chinh img{object-fit:contain;object-position:50% 100%}
+
+.loi-moi{position:absolute;left:60px;top:34px;width:960px;text-align:center;color:#1841C2;z-index:3}
+.ai-moi{font-weight:700;font-size:34px;line-height:1.3;text-transform:uppercase}
+.bang-ten{display:inline-block;margin:12px 0 0;padding:0 44px 8px;background:#FFD21F;border:4px solid #0B1A5C;box-shadow:10px 10px 0 #1841C2;transform:rotate(-1.5deg);color:#0B1A5C}
+/* line-height cố định để tên thu nhỏ mà các phần bên dưới không xê dịch */
+.bang-ten p{font-family:Anton,Impact,sans-serif;font-size:92px;line-height:126.96px;white-space:nowrap}
+.den-du{margin:18px 0 0}
+.den-du p{display:inline-block;padding:6px 22px;background:#FFF;font-weight:700;font-size:30px;line-height:1.3}
+
+.ngoi-sao{position:absolute;overflow:visible;pointer-events:none;fill:#FFD21F;stroke:#0B1A5C;stroke-linejoin:round}
+.s1{left:8px;top:930px;animation:xoay 4s ease-in-out infinite}
+.s2{left:912px;top:1236px;animation:xoay 5s ease-in-out infinite reverse}
+.s3{left:216px;top:262px;animation:xoay 3.2s ease-in-out infinite}
+
+.tieu-de{position:absolute;left:30px;top:1030px;width:1020px;text-align:center;white-space:nowrap}
+.tieu-de h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:176px;line-height:1.34;color:#FFF;-webkit-text-stroke:14px #0B1A5C;paint-order:stroke fill;text-shadow:1px 1px 0 #1841C2,2px 2px 0 #1841C2,3px 3px 0 #1841C2,4px 4px 0 #1841C2,5px 5px 0 #1841C2,6px 6px 0 #1841C2,7px 7px 0 #1841C2,8px 8px 0 #1841C2,9px 9px 0 #1841C2,10px 10px 0 #1841C2,11px 11px 0 #1841C2,12px 12px 0 #1841C2,13px 13px 0 #1841C2,14px 14px 0 #1841C2}
+.tieu-de p{position:relative;margin:-42px 0 0;font-family:'Great Vibes',cursive;font-size:166px;line-height:1.2;color:#FFE08A;-webkit-text-stroke:16px #0B1A5C;paint-order:stroke fill;filter:drop-shadow(0 6px 8px rgba(11,26,92,.35))}
+
+.thong-tin{position:absolute;left:50px;top:1424px;width:970px;display:grid;grid-template-columns:400px 1fr;gap:26px 30px}
+.thong-tin section{box-sizing:border-box;min-width:0;padding:10px 24px 16px;background:#FFF;border:3px solid #0B1A5C;box-shadow:10px 10px 0 #1841C2;transform:rotate(1deg)}
+.thong-tin section:first-child{transform:rotate(-1.5deg)}
+.thong-tin section:last-child{transform:rotate(-1deg)}
+.thong-tin h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.4;color:#1841C2;text-transform:uppercase}
+.thong-tin p{font-weight:500;font-size:28px;line-height:1.4}
+.thong-tin .dam{font-weight:700}
+.thong-tin .gio{font-weight:800;font-size:40px;line-height:1.25}
+.thong-tin .noi{font-weight:800;font-size:30px}
+.thong-tin .cho-xe{display:flex;justify-content:space-between;gap:16px;font-size:26px;line-height:1.45;white-space:nowrap}
+.thong-tin .cho-xe strong{font-weight:700}
+.thong-tin .luu-y{margin-top:6px;font-size:23px;color:#1841C2}
+
+@keyframes troi{0%,100%{transform:none}50%{transform:translate(8px,-14px) rotate(.8deg)}}
+@keyframes xoay{0%,100%{transform:none}50%{transform:rotate(14deg) scale(1.1)}}
+@keyframes nhap-nho{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.anh-phu,.anh-chinh,.ngoi-sao{animation:none}}
