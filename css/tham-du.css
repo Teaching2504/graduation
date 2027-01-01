@@ -1,0 +1,32 @@
+/* Trang xác nhận tham dự */
+.hop{box-sizing:border-box;max-width:620px;margin:0 auto;padding:26px 24px 28px;background:#FFF;border:3px solid #0B1A5C;border-radius:16px;box-shadow:7px 7px 0 #D9AE4C}
+.hop fieldset{margin:0;padding:0;border:0}
+.hop legend{padding:0;font-weight:700;font-size:19px;line-height:1.5}
+.lua-chon{display:grid;gap:12px;margin:16px 0 0}
+.lua-chon label{position:relative;display:flex;flex-direction:row;align-items:center;gap:14px;min-height:60px;box-sizing:border-box;padding:8px 16px;border:2px solid #A9B4DC;border-radius:14px;background:#FFFDF4;font-weight:700;font-size:17px;line-height:1.35;cursor:pointer;transition:transform .2s}
+.lua-chon input{position:absolute;opacity:0;pointer-events:none}
+.lua-chon svg{flex:none;width:36px;height:36px;overflow:visible;fill:var(--n);stroke:var(--m);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lua-chon label:has(:checked){border-color:#0B1A5C;background:var(--n);transform:rotate(-1deg) scale(1.01)}
+.lua-chon label:has(:focus-visible){outline:3px solid #1841C2;outline-offset:2px}
+@media (min-width:761px){.lua-chon{grid-template-columns:repeat(3,1fr)}.lua-chon label{flex-direction:column;justify-content:center;gap:8px;padding:18px 10px;text-align:center}}
+.so-nguoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700;font-size:17px}
+.so-nguoi div{display:flex;align-items:center;gap:16px}
+.so-nguoi output{min-width:28px;text-align:center;font-weight:800;font-size:26px;color:#0B1A5C}
+.so-nguoi button{width:46px;height:46px;border:2px solid #0B1A5C;border-radius:50%;background:#FFF0C2;color:#0B1A5C;font:700 24px/1 'Be Vietnam Pro',Arial,sans-serif;cursor:pointer}
+.so-nguoi button:disabled{opacity:.4;cursor:default}
+.hop .gui{display:block;margin:22px auto 0;min-width:200px}
+.hop .bao{margin:12px 0 0;text-align:center;font-weight:600;font-size:15px;line-height:1.5}
+.hop .bao:empty{display:none}
+.dap{text-align:center}
+.dap h2{margin:0;font-weight:800;font-size:clamp(24px,6vw,31px);line-height:1.25;color:#0B1A5C;text-wrap:balance;outline:0}
+.dap p{margin:10px 0 0;font-weight:500;font-size:18px;line-height:1.65;text-wrap:pretty}
+.dap .cac-nut{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.dap a.nut{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none}
+
+/* Dưới poster của khách có mã: thêm nút trả lời cạnh nút Đóng thư */
+.nut-tham-du{position:absolute;left:50%;top:var(--nut-y);z-index:8;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:190px;height:50px;margin-left:-32px;border:2px solid #0B1A5C;border-radius:25px;background:#FFF0C2;color:#0B1A5C;font-weight:700;font-size:16px;text-decoration:none;animation:hien-len .5s ease-out 1.1s backwards}
+.san-khau:not([data-buoc="2"]) .nut-tham-du{display:none}
+body[data-co-ma] .nut-dong{width:118px;margin-left:-158px}
+
+@media (max-width:480px){.dieu-huong a{padding:0 11px;font-size:14px}.dieu-huong .du{display:none}}
+@media (prefers-reduced-motion:reduce){.nut-tham-du{animation:none}}
