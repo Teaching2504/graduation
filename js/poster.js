@@ -85,7 +85,7 @@ export function taiAnh() {
     };
     anh.onerror = () => {
       anh.onerror = null;
-      if (XEM_THU) anh.src = `photos/mau/${o.dataset.mau}`;
+      if (XEM_THU) anh.src = `photos/samples/${o.dataset.mau}`;
     };
     anh.src = o.dataset.anh;
   });

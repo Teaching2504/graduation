@@ -56,7 +56,7 @@ Dùng font trong `design/fonts/`, không tải từ Google Fonts.
 
 - Tên khách nằm trong bảng vàng. Chữ là HTML thật, không phải ảnh.
 - Tên dài thì tự thu nhỏ để vừa một dòng, không tràn. Thử với "Anh" và "Gia đình cô Nguyễn Thị Phương Thảo".
-- 7 ảnh lấy từ `photos/poster-1` đến `poster-6` và `poster-chinh` (PNG đã tách nền). 6 ảnh phụ có lớp phủ xanh và chấm bi như bản mẫu, ảnh chính giữ màu gốc và có viền trắng theo dáng người. Chưa có ảnh thì giữ ô màu nhạt, bỏ chữ "Ảnh 1".
+- 7 ảnh lấy từ `photos/poster-1` đến `poster-6` và `poster-main` (PNG đã tách nền). 6 ảnh phụ có lớp phủ xanh và chấm bi như bản mẫu, ảnh chính giữ màu gốc và có viền trắng theo dáng người. Chưa có ảnh thì giữ ô màu nhạt, bỏ chữ "Ảnh 1".
 - Thời gian, địa điểm, liên hệ, chỗ gửi xe lấy từ dữ liệu, không viết cứng.
 
 ### 3.3 Lời nhắn riêng
@@ -251,6 +251,6 @@ Phần này được ưu tiên hơn các mục phía trên nếu có chỗ khác
 - **Nhập mã**: ô nhập mã nằm dưới phong bì chung, nhập đúng thì thư ghi tên khách. Link `?m=` vẫn mở thẳng thiệp riêng. Lời chúc thì không cần mã, chỉ cần để lại tên.
 - **Lời chúc hiện cho mọi người vào web** (thay cho mục 3.7). Người gửi tự ghi tên (có mã thì được để trống) và chọn "Hiện cho mọi người cùng đọc" hoặc "Chỉ Tuyết Trinh đọc". Không tự lấy tên trong danh sách khách để hiện lên tường. Khách chọn một trong 6 màu giấy pastel (hồng, xanh dương, vàng, xanh lá, tím, cam đào), bấm vào thì lật ra mặt sau là hình, bấm nữa thì lật lại. Khách chèn được một hình; không có thì mặt sau là ảnh trong album của Trinh.
 - **Khi làm Firestore**: lời chúc công khai phải nằm ở collection riêng với ID ngẫu nhiên. Tuyệt đối không dùng mã thiệp làm ID hay để mã trong dữ liệu, vì khách đọc được danh sách này sẽ mở được thiệp của người khác. Cần cách để Trinh ẩn lời chúc không phù hợp. Hình khách gửi đã thu nhỏ dưới 300 KB dạng data URL nên lưu thẳng trong document, không cần Firebase Storage; hình phải được Trinh duyệt rồi mới hiện công khai. Vì ai cũng gửi được, rules phải giới hạn độ dài, kiểu dữ liệu, và chống gửi hàng loạt.
-- **Ảnh mẫu** trong `photos/mau/` và chỗ `[CẦN ĐIỀN]` chỉ hiện khi chạy trên máy, không hiện trên web thật.
+- **Ảnh mẫu** trong `photos/samples/` và chỗ `[CẦN ĐIỀN]` chỉ hiện khi chạy trên máy, không hiện trên web thật.
 - **Poster**: sáu ảnh phụ giữ màu gốc, bỏ lớp phủ xanh và chấm bi (thay cho mục 3). Có nút "Tải thư" xuất poster thành hình JPG 1080 × 1920 theo đúng tên khách, vẽ ngay trên máy khách (`js/download-letter.js`).
 - **Xưng hô**: chữ khách nhìn thấy luôn ghi đủ "Tuyết Trinh", không ghi tắt "Trinh". Thiệp riêng vẫn xưng theo cột xưng của từng khách (mình, con, em).
