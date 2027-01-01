@@ -84,6 +84,7 @@ export async function dungThamDu(t) {
   $('chu-khong').textContent = `${toi} không đến được`;
   $('hoi-tham-du').textContent = `${hoa(t.goi)} đến chung vui với ${t.xung} được không?`;
   $('chu-so-nguoi').textContent = `${hoa(t.goi)} đi mấy người? (tối đa ${t.toiDa})`;
+  $('loi-nhan-qua').textContent = `Nhắn Tuyết Trinh để ${t.xung} có thể chuẩn bị quà cảm ơn cho người thương nhé!`;
   $('can-ma-tham-du').hidden = true;
   $('form-tham-du').onsubmit = gui;
   $('form-tham-du').onchange = veForm;

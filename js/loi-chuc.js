@@ -3,6 +3,8 @@ import { hienDan, hoa, tao } from './trang.js';
 
 const $ = (id) => document.getElementById(id);
 const NGHIENG = ['-1.2deg', '.9deg', '-.5deg', '1.4deg'];
+// Người chưa có mã vẫn gửi được lời chúc, chỉ cần để lại tên
+const KHACH_CHUNG = { ma: 'chung', goi: 'bạn', xung: 'Trinh' };
 let thiep;
 let cuaToi = null;
 let tuong = [];
@@ -33,14 +35,14 @@ function veTuong() {
 
 function dem() {
   $('dem').textContent = `${$('noi-dung').value.length}/500`;
-  $('nut-gui').disabled = !$('noi-dung').value.trim();
+  $('nut-gui').disabled = !$('noi-dung').value.trim() || ($('ky-ten').required && !$('ky-ten').value.trim());
 }
 
 function moSua() {
   $('viet-chuc').hidden = false;
   $('noi-dung').value = cuaToi.noiDung;
   $('ky-ten').value = cuaToi.kyTen;
-  $('rieng').checked = cuaToi.rieng;
+  document.querySelector(`input[name=ai-doc][value=${cuaToi.rieng ? 'rieng' : 'chung'}]`).checked = true;
   $('bao-chuc').textContent = '';
   dem();
   $('noi-dung').focus();
@@ -53,7 +55,7 @@ async function gui(e) {
     kyTen: $('ky-ten').value.trim(),
     rieng: $('rieng').checked,
   };
-  if (!loi.noiDung) return;
+  if (!loi.noiDung || ($('ky-ten').required && !loi.kyTen)) return;
   $('nut-gui').disabled = true;
   try {
     await guiLoiChuc(thiep.ma, loi);
@@ -70,17 +72,16 @@ async function gui(e) {
   }
 }
 
-/** Người chưa có mã chỉ xem tường lời chúc, không gửi được. */
-export async function dungTuongChung() {
-  tuong = await layTuongLoiChuc();
-  veTuong().forEach(hienDan);
-}
+export const dungTuongChung = () => dungLoiChuc(KHACH_CHUNG);
 
 export async function dungLoiChuc(t) {
   thiep = t;
-  $('can-ma').hidden = true;
+  const khongMa = t === KHACH_CHUNG;
+  $('ky-ten').required = khongMa;
+  $('nhan-ten').textContent = khongMa ? 'Tên của bạn' : 'Ký tên (không bắt buộc)';
   $('nhan-chuc').textContent = `${hoa(t.goi)} viết vài dòng cho ${t.xung} nha`;
   $('noi-dung').oninput = dem;
+  $('ky-ten').oninput = dem;
   $('viet-chuc').onsubmit = gui;
   dem();
   [cuaToi, tuong] = await Promise.all([layLoiChucCuaToi(t.ma), layTuongLoiChuc()]);

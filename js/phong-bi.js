@@ -12,17 +12,29 @@ const sanKhau = $('san-khau');
 let buoc = 0;
 let hen;
 let dangNhapMa = false;
+let formCao = 200;
 let khiDoiBuoc = () => {};
 
 /** Mọi vị trí suy từ khung thiết kế 390 x 844; đúng cỡ đó thì trùng từng pixel. */
 function tinhViTri(W, H) {
   const posterCao = Math.min(W * 16 / 9, H - 134); // chừa chỗ cho thanh chuyển trang và nút Đóng thư
   const posterRong = posterCao * 9 / 16;
-  const k = Math.min(W / 390, posterCao / 600);
+  let k = Math.min(W / 390, posterCao / 600);
   const r = H / 844;
   const du = H - posterCao - 110; // khoảng trống còn lại ngoài thanh chuyển trang (60) và nút (50)
   const posterY = 60 + Math.round(du * 0.25);
-  const tam = (dangNhapMa ? 325 : 390) * r; // nhích phong bì lên để có chỗ cho ô nhập mã
+  let tam = (dangNhapMa ? 325 : 390) * r; // nhích phong bì lên để có chỗ cho ô nhập mã
+  if (dangNhapMa) {
+    // Ô nhập mã và ba nút phải nằm trọn phía trên dải phim: thiếu chỗ thì nhích lên rồi thu nhỏ phong bì
+    formCao = $('nhap-ma').offsetHeight || formCao;
+    const phim = document.querySelector('.phim')?.offsetHeight ?? 0;
+    const goiYMax = H - (phim ? phim * 0.9 + 34 : 8) - formCao;
+    if (tam + 206 * k > goiYMax) {
+      const tren = W < 1000 ? Math.max(66, tam - 184 * k) : 72;
+      k = Math.min(k, (goiYMax - tren) / 390);
+      tam = goiYMax - 206 * k;
+    }
+  }
 
   const biX = (W - 350 * k) / 2;
   const biY = [tam - 184 * k, 480 * r, H + 216 * k][buoc];
@@ -94,7 +106,11 @@ function dong() {
 export function bayPhongBi() {
   xepLaiNgay();
   sanKhau.dataset.sanSang = '';
-  new ResizeObserver(xepLaiNgay).observe(sanKhau);
+  const canh = new ResizeObserver(xepLaiNgay);
+  canh.observe(sanKhau);
+  const phim = document.querySelector('.phim'); // dải phim chỉ hiện khi có ảnh, lúc đó phải tính lại chỗ
+  if (phim) canh.observe(phim);
+  document.fonts?.ready.then(xepLaiNgay); // chữ tải xong có thể làm ô nhập mã cao thêm
 }
 
 /** Khách chưa có mã: hiện ô nhập mã dưới phong bì chung. */

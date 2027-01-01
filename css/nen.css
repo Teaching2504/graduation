@@ -21,9 +21,8 @@
 /* Bên phải: thông tin tốt nghiệp, rồi một hàng ba ảnh bằng nhau */
 .cot-phai{left:calc(50% + 28vh);right:2.5vw;top:9vh;text-align:center;color:#FFF}
 .cot-phai p{margin:0;animation:hien-ra 1s ease-out backwards}
-.cot-phai .le{font-family:'Great Vibes',cursive;font-size:min(4.9vw,9vh);line-height:1.2;text-shadow:0 2px 4px rgba(84,46,0,.55)}
-.cot-phai .ho-ten{font-weight:800;font-size:min(6vw,11.2vh);line-height:1.2;letter-spacing:.03em;text-shadow:0 2px 0 rgba(120,74,6,.6),0 6px 14px rgba(84,46,0,.45);animation-delay:.15s}
-.cot-phai .ho-ten span{display:block}
+.cot-phai .le{font-weight:700;font-size:min(1.75vw,3.3vh);line-height:1.4;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;color:#FFFDF6;text-shadow:0 1px 3px rgba(84,46,0,.6)}
+.cot-phai .ho-ten{font-family:'Great Vibes',cursive;font-size:min(16.5vh,calc((47.5vw - 28vh)/4.6));line-height:1.25;white-space:nowrap;color:#0B1A5C;text-shadow:0 0 18px rgba(255,246,214,.75),0 2px 0 rgba(255,246,214,.7);animation-delay:.15s}
 .cot-phai .nien-khoa{display:flex;align-items:center;justify-content:center;gap:.7em;margin-top:.45em;font-weight:700;font-size:min(2vw,3.7vh);line-height:1.4;letter-spacing:.06em;color:#0B1A5C;animation-delay:.3s}
 .cot-phai .nien-khoa::before,.cot-phai .nien-khoa::after{content:"";width:2.2em;border-top:2px solid #FFFDF6}
 .cot-phai .nien-khoa:empty{display:none}
@@ -51,7 +50,9 @@ body:is([data-thu="1"],[data-thu="2"]) .chan-dung{transform:translateY(5vh)}
 #phao-giay{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
 
 /* Các trang Hành trình, Tham dự, Lời chúc: giấy kem có vân, mảng cong cam, người cắt nền và đồ vật bay */
-.nen-trang{inset:0;display:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .1 0 0 0 .3 -.11'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(120deg,#FFF6DF,#FDEDC8 60%,#FAE3B2)}
+.nen-trang{inset:0;display:none;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .76 0 0 0 0 .45 .9 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E"),
+  radial-gradient(48% 55% at 12% 22%,#FFFBEE,transparent),radial-gradient(45% 50% at 55% 48%,#FFFCF1,transparent),radial-gradient(50% 55% at 92% 8%,#F9E3B4,transparent),radial-gradient(55% 45% at 20% 96%,#F9E1B0,transparent),#FCEFCF}
 body:not([data-trang="thiep"]) .nen-trang{display:block}
 .nen-trang>*{position:absolute}
 .pho-xa{left:2vw;top:7vh;width:min(30vw,420px);fill:#E9B65A;opacity:.3}
@@ -75,13 +76,11 @@ body:not([data-trang="thiep"]) :is(.canh-truong,.phu-sang,.cum-trai,.chan-dung,.
   .cum-trai,.chan-dung,.hang-anh,.cot-phai .nganh{display:none}
   .phim{height:12vh}
   .cot-phai{left:0;right:0;top:66px;transition:opacity .4s}
-  .cot-phai .le{font-size:min(3.6vh,31px);line-height:1.1}
-  .cot-phai .ho-ten{font-size:min(4.1vh,35px);line-height:1.25}
-  .cot-phai .ho-ten span{display:inline}
+  .cot-phai .le{font-size:min(1.6vh,13px)}
+  .cot-phai .ho-ten{font-size:min(6.2vh,52px);line-height:1.1}
   .cot-phai .nien-khoa{margin-top:2px;font-size:min(2.1vh,18px)}
   body[data-chua-co-ma] .cot-phai{top:63px}
-  body[data-chua-co-ma] .le{font-size:min(3vh,26px)}
-  body[data-chua-co-ma] .ho-ten{font-size:min(3.7vh,32px)}
+  body[data-chua-co-ma] .ho-ten{font-size:min(5vh,42px)}
   body[data-chua-co-ma] .nien-khoa{display:none}
   body:is([data-thu="1"],[data-thu="2"]) .cot-phai{opacity:0}
 }

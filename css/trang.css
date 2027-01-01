@@ -22,7 +22,10 @@ a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #18
 .trang-dau h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,11vw,92px);line-height:1.25;white-space:nowrap;color:#0B1A5C}
 .trang-dau h1::after{content:"";display:block;width:120px;margin:6px auto 14px;border-top:2px solid #C99A2E}
 .trang-dau p{margin:6px 0 0;font-weight:500;font-size:17px;line-height:1.6}
-.trang-dau .chu-ky{font:italic 500 clamp(18px,2.6vw,23px)/1.5 'Playfair Display','Times New Roman',serif;color:#5E3B00;text-wrap:balance}
+.trang-dau .cau-dai{font-size:clamp(34px,5.4vw,66px);line-height:1.35;white-space:normal;text-wrap:balance}
+.can-ma{margin:0;text-align:center}
+.can-ma a{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none}
+.trang-dau .chu-ky{font:500 clamp(16px,2.4vw,20px)/1.5 'Be Vietnam Pro',Arial,sans-serif;color:#5E3B00;text-wrap:balance}
 
 .anh-dan{position:relative;box-sizing:border-box;padding:10px 10px 38px;background:#FFF;box-shadow:0 2px 4px rgba(80,48,4,.22),0 16px 32px rgba(80,48,4,.2);transform:rotate(var(--r,-2deg));transition:transform .35s}
 .anh-dan::before{content:"";position:absolute;z-index:1;left:50%;top:-13px;width:96px;height:26px;margin-left:-48px;background:rgba(214,170,80,.62);transform:rotate(-2deg)}
@@ -34,7 +37,7 @@ a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #18
 .cac-moc::before{content:"";position:absolute;left:10px;top:8px;bottom:0;border-left:3px dashed #C99A2E}
 .moc{position:relative;margin:0 0 64px}
 .moc>svg{position:absolute;left:-40px;top:-4px;width:34px;height:34px;fill:#FFD21F;stroke:#0B1A5C;stroke-width:7;stroke-linejoin:round;overflow:visible}
-.moc h2{margin:10px 0 6px;font-family:'Playfair Display','Times New Roman',serif;font-weight:700;font-size:30px;line-height:1.35;color:#0B1A5C}
+.moc h2{margin:10px 0 6px;font-weight:800;font-size:26px;line-height:1.35;color:#0B1A5C}
 .moc p{margin:0;font-weight:500;font-size:17px;line-height:1.65}
 .moc .luc{display:inline-block;padding:3px 14px;border:2px solid #0B1A5C;background:#FFD21F;box-shadow:4px 4px 0 #1841C2;font-weight:800;font-size:15px;transform:rotate(-1.5deg)}
 .moc .cho-dien{padding:12px 14px;border:2px dashed #B98320;border-radius:10px;background:rgba(255,255,255,.55);font-size:15px}
@@ -57,9 +60,11 @@ a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #18
 .viet-chuc textarea,.viet-chuc input[type=text]{box-sizing:border-box;width:100%;margin:8px 0 0;padding:12px 14px;border:2px solid #A9B4DC;border-radius:10px;background:#FFFDF4;color:#0B1A5C;font:500 17px/1.55 'Be Vietnam Pro',Arial,sans-serif}
 .viet-chuc textarea{min-height:130px;resize:vertical}
 .viet-chuc .dem{margin:4px 0 14px;text-align:right;font-weight:500;font-size:14px}
-.viet-chuc .rieng{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0 2px;font-weight:600;font-size:16px;cursor:pointer}
-.viet-chuc .rieng input{width:22px;height:22px;margin:0;accent-color:#1841C2}
-.viet-chuc .ghi-chu{margin:0 0 16px;font-weight:500;font-size:14px;line-height:1.5}
+.viet-chuc #ky-ten{margin-bottom:16px}
+.viet-chuc .ai-doc{margin:0 0 16px;padding:0;border:0}
+.viet-chuc legend{padding:0;font-weight:700;font-size:17px;line-height:1.5}
+.viet-chuc .ai-doc label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:600;font-size:16px;cursor:pointer}
+.viet-chuc .ai-doc input{width:22px;height:22px;margin:0;accent-color:#1841C2}
 .viet-chuc .bao{margin:12px 0 0;font-weight:600;font-size:15px;line-height:1.5}
 .tuong{columns:3 270px;column-gap:26px;margin:0;padding:8px 0 0;list-style:none}
 .la-chuc{break-inside:avoid;display:inline-block;box-sizing:border-box;width:100%;margin:0 0 28px;padding:26px 22px 18px;background:#FFF;box-shadow:0 2px 4px rgba(80,48,4,.2),0 12px 24px rgba(80,48,4,.16);rotate:var(--r)}
@@ -82,7 +87,5 @@ a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #18
 @media (min-width:1000px){.nhap-ma{width:430px}}
 @media (max-height:740px){.nhap-ma .xem-ngay{margin-top:10px}}
 .san-khau:not([data-buoc="0"]) .nhap-ma{display:none}
-.can-ma{max-width:620px;margin:0 auto 44px;padding:14px 18px;border:3px dashed #C99A2E;border-radius:14px;background:#FFF;text-align:center;font-weight:600;font-size:16px;line-height:1.6}
-.can-ma a{display:inline-block;color:#1841C2;font-weight:700}
 @keyframes noi-len{from{opacity:0;transform:translateY(34px)}}
 @media (prefers-reduced-motion:reduce){.xem-ngay>*{animation:none}}
