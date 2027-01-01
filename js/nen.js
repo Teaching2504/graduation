@@ -1,6 +1,6 @@
 // Nền trang: thông tin tốt nghiệp và pháo giấy.
-import { XEM_THU } from './cau-hinh.js?v=10';
-import { layTotNghiep } from './du-lieu.js?v=10';
+import { XEM_THU } from './cau-hinh.js?v=11';
+import { layTotNghiep } from './du-lieu.js?v=11';
 
 const $ = (id) => document.getElementById(id);
 const MAU = ['#F4CF6A', '#FFF6DC', '#C98F22', '#FFFFFF', '#1841C2', '#E9B94A'];
@@ -13,50 +13,6 @@ export async function dungNen() {
     const daDien = chu && !chu.includes('[CẦN ĐIỀN]');
     $(id).textContent = daDien ? chu : id === 'nien-khoa' && XEM_THU ? '20XX – 20XX' : '';
   }
-  catGiay();
-  new ResizeObserver(catGiay).observe(document.querySelector('.to-giay'));
-  document.fonts.addEventListener('loadingdone', catGiay);
-}
-
-/** Đo từng dòng chữ rồi cắt tờ giấy và viền nét đứt ôm theo. Điện thoại không có tờ giấy nên bỏ qua. */
-function catGiay() {
-  const to = document.querySelector('.to-giay');
-  const { offsetWidth: rong, offsetHeight: cao } = to;
-  if (!rong || getComputedStyle($('mat-giay')).display === 'none') return;
-  const dong = [...to.querySelectorAll('.le, .ho-ten, .nien-khoa, .nganh span')].filter((e) => e.textContent).map((e) => {
-    const r = document.createRange();
-    r.selectNodeContents(e);
-    // Hai vạch vàng cạnh niên khóa: mỗi bên 2.2em cộng khoảng cách .7em
-    const vach = e.id === 'nien-khoa' ? 2.9 * parseFloat(getComputedStyle(e).fontSize) : 0;
-    // Đang chạy hiệu ứng hiện ra thì vị trí của span tính theo thẻ p, phải cộng thêm
-    const tren = e.offsetTop + (e.offsetParent === to ? 0 : e.offsetParent.offsetTop);
-    return { tren, duoi: tren + e.offsetHeight, nua: r.getBoundingClientRect().width / 2 + vach };
-  });
-  if (!dong.length) return;
-  // Dòng ngắn kẹp giữa hai dòng dài thì nới ra, để giấy không bị thắt eo
-  const nua = dong.map((d, i) => Math.max(d.nua, Math.min(dong[i - 1]?.nua ?? 0, dong[i + 1]?.nua ?? 0)));
-  const le = innerHeight * 0.02;
-  $('duong-cat').setAttribute('d', duongOm(dong, nua, rong / 2, le));
-  $('vien-dut').setAttribute('d', duongOm(dong, nua, rong / 2, le + innerHeight * 0.014));
-  const du = le * 3;
-  $('van-giay').setAttribute('transform', `translate(${-du} ${-du}) scale(${(rong + 2 * du) / 400} ${(cao + 2 * du) / 250})`);
-}
-
-/** Đường bao quanh các dòng chữ canh giữa, chừa lề, mép hơi lệch như cắt tay. */
-function duongOm(dong, nua, giua, le) {
-  const LECH = [0.25, -0.3, 0.1, 0.35, -0.2, 0.3, -0.1, 0.2, -0.35, 0.15];
-  // Mép ngang giữa dòng i và i + 1: dòng rộng hơn được chừa lề, dòng hẹp hơn lùi lại
-  const mep = (i) => {
-    if (i < 0) return dong[0].tren - 0.6 * le;
-    if (i === dong.length - 1) return dong[i].duoi + 0.6 * le;
-    return (dong[i].duoi + dong[i + 1].tren) / 2 + 0.6 * le * Math.sign(nua[i] - nua[i + 1]);
-  };
-  const canh = (ben) => dong.flatMap((_, i) => {
-    const x = (k) => giua + ben * (nua[i] + le * (1 + LECH[(i * 2 + k + (ben > 0 ? 0 : 5)) % LECH.length]));
-    return [[x(0), mep(i - 1)], [x(1), mep(i)]];
-  });
-  const diem = [...canh(1), ...canh(-1).reverse()];
-  return `M${diem.map((d) => d.map((n) => n.toFixed(1)).join(' ')).join('L')}Z`;
 }
 
 /** Vài mảnh giấy rơi chậm phía sau, bằng CSS cho nhẹ máy. */
@@ -79,14 +35,8 @@ let truoc = 0;
 /** Bắn pháo giấy từ hai góc dưới màn hình. */
 export function banPhao() {
   if (giamChuyenDong.matches) return;
-  const c = $('phao-giay');
   const W = innerWidth, H = innerHeight;
-  const ti = Math.min(devicePixelRatio, 2);
-  c.width = W * ti;
-  c.height = H * ti;
-  c.getContext('2d').scale(ti, ti);
   const moiBen = W > 760 ? 70 : 36;
-  const dangChay = manh.length > 0;
   for (let i = 0; i < moiBen * 2; i++) {
     const trai = i % 2 === 0;
     const goc = (52 + Math.random() * 34) * Math.PI / 180;
@@ -101,10 +51,39 @@ export function banPhao() {
       ruyBang: i % 9 === 0, mau: MAU[i % MAU.length],
     });
   }
-  if (!dangChay) {
-    truoc = performance.now();
-    requestAnimationFrame(ve);
+  batDauVe();
+}
+
+/** Vài ngôi sao bung ra từ một điểm, dùng khi chạm vào chữ. */
+export function banSao(x, y, so) {
+  if (giamChuyenDong.matches) return;
+  for (let i = 0; i < so; i++) {
+    const goc = (i / so + Math.random() * 0.08) * Math.PI * 2;
+    const luc = 90 + Math.random() * 190;
+    manh.push({
+      x, y, vx: Math.cos(goc) * luc, vy: Math.sin(goc) * luc - 130,
+      r: 5 + Math.random() * 7, quay: Math.random() * 3, vq: (Math.random() - 0.5) * 6,
+      lat: 0, vl: 0, sao: true, song: 0.7 + Math.random() * 0.5, mau: ['#FFD95E', '#FFFFFF', '#FFF0B8'][i % 3],
+    });
   }
+  batDauVe();
+}
+
+let dangVe = false;
+
+function batDauVe() {
+  const c = $('phao-giay');
+  const ti = Math.min(devicePixelRatio, 2);
+  const rong = Math.round(innerWidth * ti), cao = Math.round(innerHeight * ti);
+  if (c.width !== rong || c.height !== cao) {
+    c.width = rong;
+    c.height = cao;
+    c.getContext('2d').scale(ti, ti);
+  }
+  if (dangVe) return;
+  dangVe = true;
+  truoc = performance.now();
+  requestAnimationFrame(ve);
 }
 
 function ve(luc) {
@@ -122,7 +101,17 @@ function ve(luc) {
     g.save();
     g.translate(m.x, m.y);
     g.rotate(m.quay);
-    if (m.ruyBang) { // ruy băng xoắn
+    if (m.sao) { // sao bốn cánh, nhỏ dần rồi tắt
+      m.song -= dt;
+      const r = m.r * Math.min(1, Math.max(0, m.song) / 0.4);
+      g.fillStyle = m.mau;
+      g.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const d = k % 2 ? r * 0.32 : r;
+        g.lineTo(Math.cos(k * Math.PI / 4) * d, Math.sin(k * Math.PI / 4) * d);
+      }
+      g.fill();
+    } else if (m.ruyBang) { // ruy băng xoắn
       g.strokeStyle = m.mau;
       g.lineWidth = 3;
       g.beginPath();
@@ -135,7 +124,10 @@ function ve(luc) {
     }
     g.restore();
   }
-  manh = manh.filter((m) => m.y < innerHeight + 40 || m.vy < 0);
+  manh = manh.filter((m) => m.sao ? m.song > 0 : m.y < innerHeight + 40 || m.vy < 0);
   if (manh.length) requestAnimationFrame(ve);
-  else g.clearRect(0, 0, innerWidth, innerHeight);
+  else {
+    dangVe = false;
+    g.clearRect(0, 0, innerWidth, innerHeight);
+  }
 }

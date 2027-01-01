@@ -1,6 +1,6 @@
-import { guiLoiChuc, layLoiChucCuaToi, layTuongLoiChuc } from './du-lieu.js?v=10';
-import { thuNhoAnh } from './thu-nho-anh.js?v=10';
-import { hienDan, hoa, tao } from './trang.js?v=10';
+import { guiLoiChuc, layLoiChucCuaToi, layTuongLoiChuc } from './du-lieu.js?v=11';
+import { thuNhoAnh } from './thu-nho-anh.js?v=11';
+import { hienDan, hoa, tao } from './trang.js?v=11';
 
 const $ = (id) => document.getElementById(id);
 const NGHIENG = ['-1.2deg', '.9deg', '-.5deg', '1.4deg'];

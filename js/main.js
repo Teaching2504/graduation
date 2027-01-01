@@ -1,12 +1,13 @@
-import { layThiep, layThiepChung } from './du-lieu.js?v=10';
-import { dungHanhTrinh } from './hanh-trinh.js?v=10';
-import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=10';
-import { banPhao, dungNen } from './nen.js?v=10';
-import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=10';
-import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=10';
-import { batNutTai } from './tai-thu.js?v=10';
-import { dungThamDu } from './tham-du.js?v=10';
-import { capNhatThanh, moCacTrang } from './trang.js?v=10';
+import { layThiep, layThiepChung } from './du-lieu.js?v=11';
+import { dungHanhTrinh } from './hanh-trinh.js?v=11';
+import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=11';
+import { banPhao, dungNen } from './nen.js?v=11';
+import { batChamChu } from './cham-chu.js?v=11';
+import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=11';
+import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=11';
+import { batNutTai } from './tai-thu.js?v=11';
+import { dungThamDu } from './tham-du.js?v=11';
+import { capNhatThanh, moCacTrang } from './trang.js?v=11';
 
 const $ = (id) => document.getElementById(id);
 
@@ -68,6 +69,7 @@ async function guiMa(e) {
 
 async function batDau() {
   dungNen();
+  batChamChu();
   taiAnh();
   moCacTrang();
   batNutTai();

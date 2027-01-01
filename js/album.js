@@ -1,6 +1,6 @@
 // Album ảnh cuối trang Hành trình: hiện từng đợt, chạm vào ảnh để xem lớn.
-import { layAlbum } from './du-lieu.js?v=10';
-import { hienDan, tao } from './trang.js?v=10';
+import { layAlbum } from './du-lieu.js?v=11';
+import { hienDan, tao } from './trang.js?v=11';
 
 const $ = (id) => document.getElementById(id);
 const MOI_DOT = 24;

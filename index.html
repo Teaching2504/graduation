@@ -11,14 +11,14 @@
 <link rel="icon" href="assets/sao-g5a.webp">
 <link rel="preload" href="assets/no.webp" as="image">
 <link rel="preload" href="assets/giay.webp" as="image">
-<link rel="stylesheet" href="css/fonts.css?v=10">
-<link rel="stylesheet" href="css/nen.css?v=10">
-<link rel="stylesheet" href="css/poster.css?v=10">
-<link rel="stylesheet" href="css/phong-bi.css?v=10">
-<link rel="stylesheet" href="css/trang.css?v=10">
-<link rel="stylesheet" href="css/tham-du.css?v=10">
-<link rel="stylesheet" href="css/album.css?v=10">
-<script type="module" src="js/main.js?v=10"></script>
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/nen.css?v=11">
+<link rel="stylesheet" href="css/poster.css?v=11">
+<link rel="stylesheet" href="css/phong-bi.css?v=11">
+<link rel="stylesheet" href="css/trang.css?v=11">
+<link rel="stylesheet" href="css/tham-du.css?v=11">
+<link rel="stylesheet" href="css/album.css?v=11">
+<script type="module" src="js/main.js?v=11"></script>
 </head>
 <body data-trang="thiep">
 <!-- Nền dùng chung cho mọi trang. Tên các ảnh xem photos/README.txt -->
@@ -26,9 +26,6 @@
   <path id="tim" d="M50 88Q8 58 10 32Q14 8 34 12Q48 16 50 32Q54 14 70 12Q92 12 90 36Q86 62 50 88Z"/>
   <g id="cuoi"><path d="M50 8Q92 8 92 50Q91 92 49 92Q8 90 8 49Q9 9 50 8Z"/><path d="M35 36V44M65 36V44M28 58Q50 82 73 57"/></g>
   <path id="may-bay" d="M6 50L94 12L64 88L44 60ZM44 60L94 12M44 60L42 84L54 72"/>
-  <clipPath id="mep-giay"><path id="duong-cat"/></clipPath>
-  <filter id="nhan" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".013 .009" numOctaves="4" seed="11"/><feDiffuseLighting lighting-color="#FFF" surfaceScale="9" diffuseConstant="1.04"><feDistantLight azimuth="215" elevation="62"/></feDiffuseLighting></filter>
-  <linearGradient id="nep"><stop offset="0" stop-color="#6B675C" stop-opacity="0"/><stop offset=".48" stop-color="#6B675C" stop-opacity=".2"/><stop offset=".52" stop-color="#FFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
 </defs></svg>
 <div class="nen" id="nen" aria-hidden="true">
   <div class="canh-truong"><div class="o-anh" data-anh="photos/nen-dong.webp" data-mau="truong.webp"></div></div>
@@ -40,17 +37,12 @@
   </div>
   <div class="cot-phai">
     <div class="nhom"><div class="o-anh" data-anh="photos/ghep-2.webp" data-mau="sai-gon.webp"></div></div>
-    <div class="giay-xe"><div class="to-giay">
-      <svg class="mat-giay" id="mat-giay">
-        <path class="vien-dut" id="vien-dut"/>
-        <g class="to"><g clip-path="url(#mep-giay)"><g id="van-giay"><path fill="#F7F6F2" d="M0 0H400V250H0Z"/><path filter="url(#nhan)" d="M0 0H400V250H0Z"/>
-          <g fill="url(#nep)"><path d="M84 0H118L104 250H72Z"/><path d="M186 0H214L226 250H196Z"/><path d="M300 0H330L312 250H284Z"/></g></g></g></g>
-      </svg>
-      <p class="le">Lễ tốt nghiệp</p>
-      <p class="ho-ten">Tuyết Trinh</p>
+    <div class="ten-le">
+      <p class="le"><span>Lễ</span> <span>tốt</span> <span class="sang">nghiệp</span></p>
       <p class="nien-khoa" id="nien-khoa"></p>
+      <p class="ho-ten" data-chu="Tuyết Trinh">Tuyết Trinh</p>
       <p class="nganh"><span id="nganh"></span><br><span id="truong"></span></p>
-    </div></div>
+    </div>
     <div class="hang-anh"><div class="khung-anh "><div class="o-anh" data-anh="photos/nen-3.jpg" data-mau="huong-duong.webp"></div></div><div class="khung-anh "><div class="o-anh" data-anh="photos/nen-4.jpg" data-mau="cafe.webp"></div></div><div class="khung-anh "><div class="o-anh" data-anh="photos/nen-5.jpg" data-mau="hoang-hon.webp"></div></div></div>
   </div>
   <div class="chan-dung"><div class="o-anh" data-anh="photos/nen-chinh.webp" data-mau="chinh.svg"></div></div>
@@ -201,7 +193,7 @@
 <section class="trang" id="tham-du-trang" hidden>
   <header class="trang-dau">
     <h1 class="cau-dai">Tuyết Trinh rất mong mọi người có thể đến tham dự lễ tốt nghiệp</h1>
-    <p class="chu-ky" id="loi-nhan-qua">Nhắn Tuyết Trinh để em có thể chuẩn bị quà cảm ơn cho người thương nhé!</p>
+    <p class="chu-ky" id="loi-nhan-qua">Mọi người có thể dành một xíu thời gian để xác nhận tham dự lễ tốt nghiệp của em nhennnn! Bởi vì em muốn gửi đến mọi người những món quà chỉn chu nhất nè :33</p>
   </header>
   <p class="can-ma" id="can-ma-tham-du"><a class="nut" href="#thiep">Nhập mã thiệp để báo tham dự</a></p>
   <form class="hop" id="form-tham-du" hidden>
@@ -233,7 +225,7 @@
 <section class="trang" id="loi-chuc-trang" hidden>
   <header class="trang-dau">
     <h1>Góc thương gửi</h1>
-    <p class="chu-ky">Lời chúc của mọi người dành cho Tuyết Trinh</p>
+    <p class="chu-ky">Mỗi lời chúc của mỗi người đều là tình cảm và nguồn động lực tinh thần vô giá đối với em. Em mong sẽ nhận được nhiều lời chúc đến từ mọi người :33</p>
   </header>
   <form class="viet-chuc" id="viet-chuc" hidden>
     <label for="ky-ten" id="nhan-ten"></label>

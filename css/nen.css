@@ -4,7 +4,8 @@
 /* Ảnh tập thể phủ kín phía sau, pha vàng cho hợp tông */
 .canh-truong{inset:0;opacity:.6;filter:sepia(.7) saturate(1.15) brightness(1.12)}
 .canh-truong .o-anh img{object-position:50% 50%}
-.phu-sang{inset:0;background:radial-gradient(40% 70% at 50% 45%,rgba(255,243,205,.92),rgba(250,222,146,.6) 60%,transparent),linear-gradient(rgba(240,200,105,.3),rgba(214,158,60,.35))}
+/* Góc phải nâu trầm để chữ trắng và vàng nắng nổi lên */
+.phu-sang{inset:0;background:radial-gradient(44% 58% at 86% 15%,rgba(84,52,12,.94),rgba(98,63,18,.82) 45%,rgba(122,82,28,.4) 75%,transparent),radial-gradient(40% 70% at 50% 45%,rgba(255,243,205,.92),rgba(250,222,146,.6) 60%,transparent),linear-gradient(rgba(240,200,105,.3),rgba(214,158,60,.35))}
 
 /* Khung ảnh trắng, dùng chung một kiểu cho mọi ảnh trên nền */
 .khung-anh{box-sizing:border-box;background:#FFFDF6;box-shadow:0 1px 3px rgba(80,48,4,.35),0 12px 24px rgba(80,48,4,.3)}
@@ -27,19 +28,20 @@
 /* Bên phải: tên trên giấy nhàu, hàng ba ảnh, rồi mảng ảnh tập thể */
 .cot-phai{isolation:isolate;right:0;top:0;width:var(--cot);height:90.5vh;box-sizing:border-box;padding-top:5vh;display:flex;flex-direction:column;text-align:center;color:#0B1A5C}
 .cot-phai .nhom{z-index:2;left:0;right:0;bottom:-4.5vh;height:33.5vh}
-/* Giấy trắng nhàu cắt ôm theo từng dòng chữ, có đường nét đứt chạy quanh. Hình cắt do js/nen.js tính */
-.giay-xe{position:relative;z-index:2;margin:0 3vh 0 1.4vh;transform:rotate(-1.4deg)}
-.to-giay{position:relative;padding:4vh 2vh 3.4vh;font-family:'Bricolage Grotesque','Be Vietnam Pro',sans-serif}
-.mat-giay{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible}
-.mat-giay .to{filter:drop-shadow(0 1px 1px rgba(80,48,4,.4)) drop-shadow(0 6px 8px rgba(80,48,4,.38))}
-.vien-dut{fill:none;stroke:#0B1A5C;stroke-width:2.2px;stroke-dasharray:8 6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ten-le{position:relative;z-index:2;width:fit-content;margin:0 auto;padding-bottom:7vh;font-family:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;color:#FFF;text-shadow:0 2px 10px rgba(58,34,4,.45)}
 .cot-phai p{margin:0;animation:hien-ra 1s ease-out backwards}
-.cot-phai .le{font-family:'Phudu','Be Vietnam Pro',Arial,sans-serif;font-weight:700;font-size:min(3.1vw,5.6vh);line-height:1.25;letter-spacing:.03em;text-transform:uppercase;color:#B07A1C}
-.cot-phai .ho-ten{font-family:'Great Vibes',cursive;font-size:min(13.5vh,calc((var(--cot) - 10.5vh)/4.4));line-height:1.2;white-space:nowrap;color:#0B1A5C;animation-delay:.15s}
-.cot-phai .nien-khoa{display:flex;align-items:center;justify-content:center;gap:.7em;margin-top:.35em;white-space:nowrap;font-weight:700;font-size:min(1.9vw,3.4vh);line-height:1.4;letter-spacing:.06em;color:#0B1A5C;animation-delay:.3s}
-.cot-phai .nien-khoa::before,.cot-phai .nien-khoa::after{content:"";flex:0 1 2.2em;border-top:2px solid #C98F22}
+/* Kiểu chữ ba lớp: in hoa hẹp xếp sát, niên khóa dãn ngang nép bên dưới, tên viết tay nét đều chếch lên */
+.cot-phai .le{font-family:'Archivo Hep','Be Vietnam Pro',Arial,sans-serif;font-weight:800;font-size:min(3.5vw,6.4vh);line-height:1.16;letter-spacing:-.045em;word-spacing:.07em;padding-top:.06em;white-space:nowrap;text-transform:uppercase}
+/* Chữ sau hơi trong ở góc trái như ánh sáng lướt qua */
+.le span{display:inline-block;transform-origin:50% 90%}
+.le .sang{color:transparent;text-shadow:none;background:linear-gradient(75deg,rgba(255,255,255,.5),#FFF 52%);-webkit-background-clip:text;background-clip:text}
+.cot-phai .ho-ten{font-family:'Great Vibes',cursive;font-size:min(13.5vh,calc((var(--cot) - 10.5vh)/4.2));line-height:1.1;margin:.07em 0 -.16em;white-space:nowrap;color:#FFD95E;transform:rotate(-4deg);animation-delay:.15s}
+.cot-phai .nien-khoa{font-family:'Archivo Rong','Be Vietnam Pro',Arial,sans-serif;font-weight:700;font-size:min(1.15vw,2.1vh);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;animation-delay:.3s}
 .cot-phai .nien-khoa:empty{display:none}
-.cot-phai .nganh{font-weight:600;font-size:min(1.35vw,2.5vh);line-height:1.5;color:#0B1A5C;animation-delay:.45s}
+/* Lớp vệt sáng trùng khít lên tên, chỉ hiện khi chạm vào. Xem js/cham-chu.js */
+.ho-ten::after{content:attr(data-chu);position:absolute;inset:-.3em;padding:.3em;opacity:0;color:transparent;text-shadow:none;background:linear-gradient(105deg,transparent 40%,#FFF 50%,transparent 60%) 130% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+/* Nép dưới chữ "Trinh", tránh đuôi chữ y bên trái */
+.cot-phai .nganh{text-align:right;font-weight:600;font-size:min(1.2vw,2.2vh);line-height:1.35;animation-delay:.45s}
 .hang-anh{position:relative;z-index:1;order:2;width:calc(100% - 1.6vh);display:grid;grid-template-columns:repeat(3,1fr);gap:1vh;max-width:50vh;margin:3.5vh auto 0}
 .hang-anh .khung-anh{padding:5% 5% 16%;transform:rotate(-2.5deg)}
 .hang-anh .khung-anh:nth-child(2){transform:translateY(1vh) rotate(1.5deg)}
@@ -91,16 +93,14 @@ body:not([data-trang="thiep"]) :is(.canh-truong,.phu-sang,.cum-trai,.chan-dung,.
 @media not all and (min-width:1000px) and (min-aspect-ratio:13/10){
   .cum-trai,.chan-dung,.hang-anh,.cot-phai :is(.nhom,.nganh){display:none}
   .phim{height:11.5vh}
-  .giay-xe{margin:0;padding:0;border:0;transform:none}
-  .to-giay{padding:0}
-  .mat-giay{display:none}
+  .ten-le{padding:0}
   .cot-phai{display:block;left:0;width:auto;height:auto;padding:0;top:66px;transition:opacity .4s}
-  .cot-phai .le{font-size:min(2.5vh,21px);color:#0B1A5C}
-  .phu-sang{background:linear-gradient(rgba(255,240,196,.88),rgba(250,222,146,.62) 55%,rgba(255,236,185,.72))}
-  .cot-phai .ho-ten{font-size:min(6.2vh,52px);line-height:1.1}
-  .cot-phai .nien-khoa{margin-top:2px;font-size:min(2.1vh,18px)}
+  .cot-phai .le{font-size:min(3vh,25px)}
+  .phu-sang{background:linear-gradient(rgba(78,47,10,.95),rgba(92,58,16,.88) 13vh,rgba(122,82,28,.4) 24vh,transparent 34vh),linear-gradient(rgba(255,240,196,.88),rgba(250,222,146,.62) 55%,rgba(255,236,185,.72))}
+  .cot-phai .ho-ten{font-size:min(6.2vh,52px)}
+  .cot-phai .nien-khoa{font-size:min(1.4vh,12px)}
   body[data-chua-co-ma] .cot-phai{top:63px}
-  body[data-chua-co-ma] .ho-ten{font-size:min(5vh,42px)}
+  body[data-chua-co-ma] .cot-phai .ho-ten{margin-top:0;font-size:min(5vh,42px)}
   body[data-chua-co-ma] .nien-khoa{display:none}
   body:is([data-thu="1"],[data-thu="2"]) .cot-phai{opacity:0}
 }

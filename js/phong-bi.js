@@ -1,7 +1,7 @@
 // Mở và đóng phong bì: bước 0 (đóng) -> 1 (nắp mở, poster trượt ra) -> 2 (poster vừa màn hình).
 // Thời lượng và độ trễ từng lớp nằm trong css/phong-bi.css.
 
-import { banPhao } from './nen.js?v=10';
+import { banPhao } from './nen.js?v=11';
 
 const $ = (id) => document.getElementById(id);
 const CHO_MO = 2300;   // từ lúc chạm tới lúc poster bắt đầu phóng to
