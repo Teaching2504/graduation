@@ -1,7 +1,7 @@
-import { XEM_THU } from './cau-hinh.js';
-import { layHanhTrinh } from './du-lieu.js';
-import { dungAlbum } from './album.js';
-import { hienDan, tao } from './trang.js';
+import { XEM_THU } from './cau-hinh.js?v=9';
+import { layHanhTrinh } from './du-lieu.js?v=9';
+import { dungAlbum } from './album.js?v=9';
+import { hienDan, tao } from './trang.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const ANH_MAU = ['05', '09', '16', '03', '01']; // tạm lấy trong album khi mốc chưa có ảnh
@@ -17,7 +17,7 @@ function taoMoc(moc, i) {
   chu.append(tao('h2', '', moc.tieuDe));
   chu.append(daDien(moc.noiDung)
     ? tao('p', '', moc.noiDung)
-    : tao('p', 'cho-dien', 'Chờ Trinh kể: điền 2 đến 4 câu trong content/hanh-trinh.json'));
+    : tao('p', 'cho-dien', 'Chờ Tuyết Trinh kể: điền 2 đến 4 câu trong content/hanh-trinh.json'));
   li.append(chu);
 
   const cacAnh = moc.anh?.length ? moc.anh.map((a) => `photos/${a}`)

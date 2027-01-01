@@ -1,11 +1,11 @@
-import { layThiep, layThiepChung } from './du-lieu.js';
-import { dungHanhTrinh } from './hanh-trinh.js';
-import { dungLoiChuc, dungTuongChung } from './loi-chuc.js';
-import { banPhao, dungNen } from './nen.js';
-import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js';
-import { dienPoster, taiAnh, vuaMotDong } from './poster.js';
-import { dungThamDu } from './tham-du.js';
-import { capNhatThanh, moCacTrang } from './trang.js';
+import { layThiep, layThiepChung } from './du-lieu.js?v=9';
+import { dungHanhTrinh } from './hanh-trinh.js?v=9';
+import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=9';
+import { banPhao, dungNen } from './nen.js?v=9';
+import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=9';
+import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=9';
+import { dungThamDu } from './tham-du.js?v=9';
+import { capNhatThanh, moCacTrang } from './trang.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 
@@ -55,7 +55,7 @@ async function guiMa(e) {
   const thiep = await layThiep(ma);
   $('nut-ma').disabled = false;
   if (!thiep) {
-    $('bao-ma').textContent = 'Chưa mở được thiệp. Bạn chép lại mã trong tin nhắn của Trinh giúp mình nha.';
+    $('bao-ma').textContent = 'Chưa mở được thiệp. Bạn chép lại mã trong tin nhắn của Tuyết Trinh giúp mình nha.';
     $('o-ma').focus();
     return;
   }
