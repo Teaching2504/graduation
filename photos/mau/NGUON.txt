@@ -1,0 +1,13 @@
+Ảnh mẫu để xem thử, chỉ hiện khi chạy trên máy (localhost). Có ảnh thật thì xóa cả thư mục này.
+Tất cả theo giấy phép CC0. chinh.svg là hình tự vẽ.
+
+thu-vien.webp: Engineering and Computer Science Library - Open Grid Scheduler / Grid Engine - https://www.flickr.com/photos/29155878@N03/17077590276
+code.webp: “The Photographer's Playbook” desk next - None - https://www.rawpixel.com/image/3293614/free-photo-image-book-box-cc0
+huong-duong.webp: Flower Arrangment - Vintage RS - https://stocksnap.io/photo/flower-arrangment-CJHJOIL6SZ
+ban-hoc.webp: Computer Office - Lukas - https://stocksnap.io/photo/computer-office-XGXORJWZIX
+sai-gon.webp: Vietnam Street Ho Chi Minh - None - https://www.rawpixel.com/image/8812103/vietnam-street-chi-minh
+giang-duong.webp: Auditorium interior - None - https://www.rawpixel.com/image/6041588/photo-image-public-domain-room-interior
+cafe.webp: coffee-desk-laptop-notebook - pixellaphoto - https://www.flickr.com/photos/137643065@N06/24244320481
+san-truong.webp: Two continuing footbridges connecting the Plantage district and Roeterseiland, university area; urban photography of Amsterdam, Fons Heijnsbroek - Amsterdam free photos & pictures of the Dutch city - https://www.flickr.com/photos/104736837@N03/10172014604
+hoang-hon.webp: Good Evening Friends of the World(s) - sunset in Isle of Pines by iezalel williams IMG_0136 - iezalel7williams - https://www.flickr.com/photos/181765699@N08/48581810831
+truong.webp: Paccar Hall, Business School, contemporary architecture, University of Washington, campus, Seattle, Washington, USA - Wonderlane - https://www.flickr.com/photos/71401718@N00/8664154921
