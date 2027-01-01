@@ -7,3 +7,6 @@ node_modules/
 .firebase/
 *-debug.log
 .DS_Store
+
+# Ảnh gốc của Trinh, chỉ để trên máy
+photos/myphoto/

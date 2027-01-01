@@ -1,5 +1,5 @@
 /* Nền vàng gold dùng chung cho mọi trang, đứng yên phía sau nội dung */
-.nen{--serif:'Playfair Display','Times New Roman',serif;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#C08A2B,#E2B652 38%,#EBC76B 60%,#B9822A)}
+.nen{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#C08A2B,#E2B652 38%,#EBC76B 60%,#B9822A)}
 .nen>*{position:absolute}
 .canh-truong{inset:-3%;opacity:.42;mix-blend-mode:soft-light;filter:grayscale(1) contrast(1.15) blur(2px)}
 .canh-truong .o-anh img{object-position:50% 60%}
@@ -9,36 +9,39 @@
 .khung-anh{box-sizing:border-box;background:#FFFDF6;box-shadow:0 1px 3px rgba(80,48,4,.35),0 12px 24px rgba(80,48,4,.3)}
 .khung-anh .o-anh{height:auto}
 
-/* Bên trái: hai khung ảnh lớn so le, chân dung đứng trước */
-.cum-trai{left:max(1.4vw,calc(25vw - 14vh - 26vh));top:9vh;width:51vh;height:70vh}
-.cum-trai .khung-anh{position:absolute;width:38vh;padding:1.1vh}
+/* Bên trái: hai khung ảnh cạnh nhau ở trên, chân dung đứng dưới để không che khung */
+.cum-trai{--w:min(28vh,23vw - 14vh);left:calc(25vw - 13.5vh - var(--w) - .6vh);top:9.5vh;width:calc(2*var(--w) + 1.2vh)}
+.cum-trai .khung-anh{position:absolute;top:0;width:var(--w);padding:.9vh}
 .cum-trai .o-anh{aspect-ratio:4/3}
-.cum-trai .k1{left:0;top:0;transform:rotate(-3deg)}
-.cum-trai .k2{right:0;top:25vh;transform:rotate(3deg)}
-.chan-dung{left:calc(25vw - 14vh - 26vh);bottom:-13vh;width:52vh;height:82vh;filter:drop-shadow(4px 0 0 #FFFDF6) drop-shadow(-4px 0 0 #FFFDF6) drop-shadow(0 -4px 0 #FFFDF6) drop-shadow(0 10px 18px rgba(80,48,4,.45))}
+.cum-trai .k1{left:0;transform:rotate(-3deg)}
+.cum-trai .k2{right:0;top:1.4vh;transform:rotate(3deg)}
+.chan-dung{left:calc(25vw - 13.5vh - 22vh);bottom:3vh;width:44vh;height:63vh;transition:transform .8s ease-in-out;filter:drop-shadow(4px 0 0 #FFFDF6) drop-shadow(-4px 0 0 #FFFDF6) drop-shadow(0 -4px 0 #FFFDF6) drop-shadow(0 10px 18px rgba(80,48,4,.45))}
 .chan-dung .o-anh img{object-fit:contain;object-position:50% 100%}
 
 /* Bên phải: thông tin tốt nghiệp, rồi một hàng ba ảnh bằng nhau */
 .cot-phai{left:calc(50% + 28vh);right:2.5vw;top:9vh;text-align:center;color:#FFF}
 .cot-phai p{margin:0;animation:hien-ra 1s ease-out backwards}
 .cot-phai .le{font-family:'Great Vibes',cursive;font-size:min(4.9vw,9vh);line-height:1.2;text-shadow:0 2px 4px rgba(84,46,0,.55)}
-.cot-phai .ho-ten{font-family:var(--serif);font-weight:700;font-size:min(6.1vw,11.4vh);line-height:1.16;letter-spacing:.05em;text-shadow:0 2px 0 rgba(120,74,6,.6),0 6px 14px rgba(84,46,0,.45);animation-delay:.15s}
+.cot-phai .ho-ten{font-weight:800;font-size:min(6vw,11.2vh);line-height:1.2;letter-spacing:.03em;text-shadow:0 2px 0 rgba(120,74,6,.6),0 6px 14px rgba(84,46,0,.45);animation-delay:.15s}
 .cot-phai .ho-ten span{display:block}
-.cot-phai .nien-khoa{display:flex;align-items:center;justify-content:center;gap:.7em;margin-top:.45em;font-family:var(--serif);font-weight:700;font-size:min(2.1vw,3.9vh);line-height:1.4;letter-spacing:.06em;color:#0B1A5C;animation-delay:.3s}
+.cot-phai .nien-khoa{display:flex;align-items:center;justify-content:center;gap:.7em;margin-top:.45em;font-weight:700;font-size:min(2vw,3.7vh);line-height:1.4;letter-spacing:.06em;color:#0B1A5C;animation-delay:.3s}
 .cot-phai .nien-khoa::before,.cot-phai .nien-khoa::after{content:"";width:2.2em;border-top:2px solid #FFFDF6}
 .cot-phai .nien-khoa:empty{display:none}
-.cot-phai .nganh{font-family:var(--serif);font-style:italic;font-weight:500;font-size:min(1.45vw,2.7vh);line-height:1.5;color:#0B1A5C;animation-delay:.45s}
+.cot-phai .nganh{font-weight:600;font-size:min(1.35vw,2.5vh);line-height:1.5;color:#0B1A5C;animation-delay:.45s}
 .hang-anh{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;max-width:58vh;margin:2.6vh auto 0}
 .hang-anh .khung-anh{padding:5% 5% 16%;transform:rotate(-2.5deg)}
 .hang-anh .khung-anh:nth-child(2){transform:translateY(1vh) rotate(1.5deg)}
 .hang-anh .khung-anh:nth-child(3){transform:rotate(3deg)}
 .hang-anh .o-anh{aspect-ratio:1/1}
 
-/* Dải phim chạy chậm ở chân màn hình */
-.phim{left:-3%;width:106%;bottom:-1.4vh;height:13.5vh;overflow:hidden;background:#2A1C0A;transform:rotate(-1.2deg);box-shadow:0 -4px 14px rgba(80,48,4,.35)}
+/* Dải phim chạy chậm ở chân màn hình, nằm trước chân dung */
+.phim{left:-3%;width:106%;bottom:-1.4vh;height:13.5vh;overflow:hidden;background:#2A1C0A;transform:rotate(-1.2deg);box-shadow:0 -4px 14px rgba(80,48,4,.35);transition:transform .8s ease-in-out}
+/* Mở thư thì dải phim trượt xuống, nhường chỗ cho poster và các nút */
+body:is([data-thu="1"],[data-thu="2"]) .phim{transform:translateY(130%) rotate(-1.2deg)}
+body:is([data-thu="1"],[data-thu="2"]) .chan-dung{transform:translateY(5vh)}
 .phim::before,.phim::after{content:"";position:absolute;z-index:1;left:0;right:0;height:8%;background:repeating-linear-gradient(90deg,#F6E3AE 0 10px,transparent 10px 24px)}
 .phim::before{top:5%}.phim::after{bottom:5%}
-.phim .cuon{display:flex;width:max-content;height:100%;animation:chay-phim 80s linear infinite}
+.phim .cuon{display:flex;width:max-content;height:100%;animation:chay-phim 150s linear infinite}
 .phim .o-anh{box-sizing:border-box;flex:none;width:auto;height:66%;aspect-ratio:3/2;margin:auto 5px;background:#59401A}
 .phim .o-anh img,.khung-anh img{filter:sepia(.16) saturate(.95)}
 :is(.khung-anh,.phim):not(:has(img)){display:none}
@@ -47,10 +50,25 @@
 .nen .giay-roi{top:-30px;left:var(--x);width:var(--c);height:calc(var(--c)*var(--d));background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 55%) var(--m);border-radius:var(--bo);animation:giay-roi var(--t) linear var(--tre) infinite}
 #phao-giay{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
 
-/* Các trang nhiều chữ: phủ kem, bỏ ảnh nền */
-.nen::after{content:"";position:absolute;inset:0;background:rgba(255,248,224,.78);opacity:0}
-body:not([data-trang="thiep"]) .nen::after{opacity:1}
-body:not([data-trang="thiep"]) :is(.cum-trai,.chan-dung,.cot-phai,.phim){display:none}
+/* Các trang Hành trình, Tham dự, Lời chúc: giấy kem có vân, mảng cong cam, người cắt nền và đồ vật bay */
+.nen-trang{inset:0;display:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .1 0 0 0 .3 -.11'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(120deg,#FFF6DF,#FDEDC8 60%,#FAE3B2)}
+body:not([data-trang="thiep"]) .nen-trang{display:block}
+.nen-trang>*{position:absolute}
+.pho-xa{left:2vw;top:7vh;width:min(30vw,420px);fill:#E9B65A;opacity:.3}
+.mang-cong{inset:0;width:100%;height:100%}
+.nguoi{display:none;right:2vw;bottom:-6vh;width:23vw;height:74vh;filter:drop-shadow(0 12px 20px rgba(110,60,0,.35))}
+.nguoi .o-anh img{object-fit:contain;object-position:50% 100%}
+.nguoi:not(:has(img)){display:none!important}
+.bay{overflow:visible;filter:drop-shadow(0 10px 12px rgba(110,60,0,.28));animation:bay-nhe 7s ease-in-out infinite}
+.b1{left:7vw;top:44vh;width:clamp(70px,10vw,150px);rotate:-16deg}
+.b2{left:-3vw;bottom:5vh;width:clamp(90px,13vw,200px);filter:blur(3px);animation-delay:-2s}
+.b3{left:15vw;bottom:9vh;width:clamp(70px,9vw,135px);rotate:-24deg;animation-delay:-4s}
+.b4{right:17vw;top:-5vh;width:clamp(70px,8vw,130px);filter:blur(4px);animation-delay:-5s}
+@media (min-width:1180px){body[data-trang="tham-du"] .n1,body[data-trang="loi-chuc"] .n2{display:block}}
+body[data-trang="hanh-trinh"] :is(.b1,.b3){display:none}
+@media (max-width:1179px){.b1,.b3{display:none}.b2{bottom:-3vh}.pho-xa{width:52vw;top:66px}.mang-cong{top:45%;height:55%}}
+@keyframes bay-nhe{50%{transform:translateY(-12px) rotate(4deg)}}
+body:not([data-trang="thiep"]) :is(.canh-truong,.phu-sang,.cum-trai,.chan-dung,.cot-phai,.phim){display:none}
 
 /* Điện thoại và cửa sổ hẹp: tên ở trên, dải phim ở dưới */
 @media not all and (min-width:1000px) and (min-aspect-ratio:13/10){
