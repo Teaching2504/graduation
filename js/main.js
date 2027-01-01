@@ -4,6 +4,7 @@ import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=9';
 import { banPhao, dungNen } from './nen.js?v=9';
 import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=9';
 import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=9';
+import { batNutTai } from './tai-thu.js?v=9';
 import { dungThamDu } from './tham-du.js?v=9';
 import { capNhatThanh, moCacTrang } from './trang.js?v=9';
 
@@ -69,6 +70,7 @@ async function batDau() {
   dungNen();
   taiAnh();
   moCacTrang();
+  batNutTai();
   dungHanhTrinh().then((co) => {
     $('link-hanh-trinh').hidden = !co;
     $('the-hanh-trinh').hidden = !co;

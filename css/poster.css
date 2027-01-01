@@ -5,7 +5,7 @@
 
 .cham-bi{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle,#1841C2 32%,transparent 36%);background-size:12px 12px;-webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 100%);mask-image:linear-gradient(to bottom,transparent 8%,#000 100%)}
 
-/* 6 ảnh phụ: ảnh xám, phủ xanh, chấm bi */
+/* 6 ảnh phụ giữ màu gốc */
 .anh-phu{position:absolute;animation:troi 9s ease-in-out infinite}
 .a1{left:-20px;top:236px;width:420px;height:424px;--nghieng:-4deg}
 .a2{left:680px;top:230px;width:420px;height:410px;--nghieng:3.5deg}
@@ -16,12 +16,9 @@
 .a2,.a5{animation-duration:11s;animation-direction:reverse}
 .a3,.a6{animation-duration:13s}
 .khung{position:relative;box-sizing:border-box;width:100%;height:100%;border:10px solid #FFF;background:#FFF;transform:rotate(var(--nghieng));box-shadow:0 8px 26px rgba(11,26,92,.22)}
-.khung::before,.khung::after{content:"";position:absolute;inset:0;pointer-events:none}
-.khung::before{z-index:1;background:#1841C2;mix-blend-mode:screen}
-.khung::after{z-index:2;background-image:radial-gradient(circle,rgba(255,255,255,.62) 26%,transparent 30%);background-size:8px 8px}
 .o-anh{width:100%;height:100%;overflow:hidden}
 .o-anh img{display:block;width:100%;height:100%;object-fit:cover}
-.khung .o-anh{background:#A6B9E8;filter:grayscale(1) contrast(1.1)}
+.khung .o-anh{background:#A6B9E8}
 .a2 .o-anh,.a4 .o-anh,.a6 .o-anh{background:#B9C8EE}
 
 /* Ảnh chính: giữ màu gốc, viền trắng chạy theo dáng người */
@@ -59,6 +56,10 @@
 .thong-tin .cho-xe{display:flex;justify-content:space-between;gap:16px;font-size:26px;line-height:1.45;white-space:nowrap}
 .thong-tin .cho-xe strong{font-weight:700}
 .thong-tin .luu-y{margin-top:6px;font-size:23px;color:#1841C2}
+
+/* Bản sao để đo khi tải thư thành hình, xem js/tai-thu.js */
+.do-poster{position:absolute;left:-3000px;top:0;visibility:hidden}
+.do-poster *{transform:none!important;animation:none!important}
 
 @keyframes troi{0%,100%{transform:none}50%{transform:translate(8px,-14px) rotate(.8deg)}}
 @keyframes xoay{0%,100%{transform:none}50%{transform:rotate(14deg) scale(1.1)}}

@@ -152,8 +152,11 @@
   </div>
 
   <p class="goi-y mo-dan" id="goi-y" role="status"></p>
-  <button type="button" class="nut-dong" id="nut-dong" hidden>Đóng thư</button>
-  <a class="nut-tham-du" id="nut-tham-du" href="#tham-du" hidden>Báo tham dự nè</a>
+  <div class="hang-nut">
+    <button type="button" class="nut-dong" id="nut-dong" hidden>Đóng thư</button>
+    <button type="button" class="nut-tai" id="nut-tai">Tải thư</button>
+    <a class="nut-tham-du" id="nut-tham-du" href="#tham-du" hidden>Báo tham dự nè</a>
+  </div>
   <form class="nhap-ma" id="nhap-ma" hidden>
     <label for="o-ma">Có mã riêng? Nhập để thư ghi tên bạn</label>
     <div><input id="o-ma" name="m" type="text" placeholder="Mã 12 ký tự" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required><button class="nut" id="nut-ma">Nhận thư</button></div>
@@ -226,9 +229,6 @@
     <label for="noi-dung" id="nhan-chuc"></label>
     <textarea id="noi-dung" maxlength="500" required></textarea>
     <p class="dem" id="dem"></p>
-    <fieldset class="ai-doc">
-      <legend>Ai đọc được lời chúc này?</legend>
-      <label><input type="radio" name="ai-doc" value="chung" checked> Hiện cho mọi người cùng đọc</label>
     <fieldset class="chon-mau">
       <legend>Chọn màu lá thư</legend>
       <div id="cac-mau"></div>
@@ -244,6 +244,9 @@
       <button type="button" class="nut phu" id="bo-hinh" hidden>Bỏ hình</button>
       <p class="bao" id="bao-hinh" role="status"></p>
     </div>
+    <fieldset class="ai-doc">
+      <legend>Ai đọc được lời chúc này?</legend>
+      <label><input type="radio" name="ai-doc" value="chung" checked> Hiện cho mọi người cùng đọc</label>
       <label><input type="radio" name="ai-doc" value="rieng" id="rieng"> Chỉ Tuyết Trinh đọc</label>
     </fieldset>
     <button class="nut" id="nut-gui">Gửi lời chúc</button>
@@ -254,6 +257,11 @@
 </section>
 
 </main>
+<dialog class="xem-anh" id="khung-tai" aria-label="Tải thư thành hình">
+  <img id="hinh-thu-moi" alt="Thư mời của bạn">
+  <p>Trên điện thoại, bạn cũng có thể chạm giữ vào hình để lưu.</p>
+  <div><a class="nut" id="luu-hinh">Lưu hình</a><button type="button" class="nut phu" id="dong-tai">Đóng</button></div>
+</dialog>
 <dialog class="xem-anh" id="xem-anh" aria-label="Xem ảnh">
   <img id="anh-to" alt="Ảnh trong album của Tuyết Trinh">
   <button type="button" class="nut" id="dong-anh">Đóng</button>

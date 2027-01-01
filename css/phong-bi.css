@@ -68,10 +68,13 @@ body{margin:0;color:#0B1A5C;font-family:'Be Vietnam Pro',Arial,sans-serif}
 
 .nut-mo{position:absolute;inset:0;width:100%;padding:0;border:0;background:transparent;cursor:pointer;z-index:8;-webkit-tap-highlight-color:transparent}
 .goi-y{position:absolute;left:0;right:0;top:var(--goi-y);margin:0;padding:0 24px;font-weight:600;font-size:17px;line-height:1.4;text-align:center;text-wrap:balance}
+.hang-nut{position:absolute;left:0;right:0;top:var(--nut-y);z-index:8;display:flex;justify-content:center;gap:8px}
+.san-khau:not([data-buoc="2"]) .hang-nut{display:none}
+.hang-nut>*{box-sizing:border-box;height:50px;padding:0 clamp(12px,4.2vw,24px);white-space:nowrap}
+.nut-tai{border:2px solid #0B1A5C;border-radius:25px;background:#FFF;color:#0B1A5C;font:700 16px 'Be Vietnam Pro',Arial,sans-serif;cursor:pointer;animation:hien-len .5s ease-out 1s backwards}
 .nut-dong{
-  position:absolute;left:50%;top:var(--nut-y);width:180px;height:50px;margin-left:-90px;
   border:2px solid #C99A2E;border-radius:25px;background:#0B1A5C;color:#FFF;
-  font:700 17px 'Be Vietnam Pro',Arial,sans-serif;cursor:pointer;z-index:8;
+  font:700 16px 'Be Vietnam Pro',Arial,sans-serif;cursor:pointer;
   animation:hien-len .5s ease-out .9s backwards;
 }
 .can-js{position:absolute;inset:40% 24px auto;text-align:center;font-weight:600}
@@ -99,5 +102,5 @@ button:focus-visible{outline:3px solid #0B1A5C;outline-offset:4px}
 
 @media (prefers-reduced-motion:reduce){
   .phong-bi,.to-poster,.nap,.mo-dan{transition:none!important}
-  .cac-sao img,.nut-dong{animation:none}
+  .cac-sao img,.nut-dong,.nut-tai{animation:none}
 }

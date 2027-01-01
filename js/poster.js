@@ -1,6 +1,6 @@
 // Điền dữ liệu của khách vào poster.
 
-import { XEM_THU } from './cau-hinh.js';
+import { XEM_THU } from './cau-hinh.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const THU = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -48,7 +48,7 @@ export function dienPoster({ ten, suKien }) {
   dienDong('poster-thoi-gian', [[`${dau.gio} – ${cuoi.gio}`, 'gio'], [dau.ngay, 'dam']]);
   dienDong('poster-dia-diem', [[suKien.diaDiem.ten, 'noi'], [suKien.diaDiem.diaChi]]);
   dienDong('poster-lien-he', suKien.lienHe.length
-    ? suKien.lienHe.map((n) => [`${n.ten}: ${n.soDienThoai}`, 'dam'])
+    ? suKien.lienHe.map((n) => [`${n.ten}: ${n.soDienThoai.replaceAll(' ', '\u00a0')}`, 'dam'])
     : [['Nhập mã thiệp riêng để xem số điện thoại']]);
   dienGuiXe(suKien.guiXe.filter((n) => n.trenPoster !== false), suKien.luuYGuiXe);
 }

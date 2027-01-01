@@ -12,3 +12,8 @@
 .xem-anh{box-sizing:border-box;max-width:96vw;max-height:96vh;padding:0;border:0;background:none;text-align:center;overflow:visible}
 .xem-anh::backdrop{background:rgba(42,28,10,.86)}
 .xem-anh img{display:block;max-width:94vw;max-height:82vh;margin:0 auto 14px;border:8px solid #FFFDF6;box-sizing:border-box}
+#khung-tai img{max-height:min(74vh,calc(96vh - 130px))}
+#khung-tai p{margin:0 0 12px;color:#FFF6DC;font-weight:600;font-size:15px;line-height:1.5;text-wrap:balance}
+#khung-tai div{display:flex;justify-content:center;gap:12px}
+#khung-tai .nut{display:inline-flex;align-items:center;box-sizing:border-box;height:50px;text-decoration:none}
+@media (hover:hover) and (pointer:fine){#khung-tai p{display:none}}
