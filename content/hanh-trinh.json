@@ -1,0 +1,12 @@
+{
+  "ghiChu": "Mỗi mốc 2 đến 4 câu, viết như đang kể cho bạn nghe. Thêm hoặc bớt mốc thoải mái. Ảnh bỏ vào thư mục photos/. Các tiêu đề dưới đây chỉ là gợi ý.",
+  "moDau": "[CẦN ĐIỀN]",
+  "moc": [
+    { "thoiGian": "[CẦN ĐIỀN]", "tieuDe": "Ngày đầu nhập học", "noiDung": "[CẦN ĐIỀN]", "anh": [] },
+    { "thoiGian": "[CẦN ĐIỀN]", "tieuDe": "Dòng code đầu tiên", "noiDung": "[CẦN ĐIỀN]", "anh": [] },
+    { "thoiGian": "[CẦN ĐIỀN]", "tieuDe": "Một lần muốn bỏ cuộc", "noiDung": "[CẦN ĐIỀN]", "anh": [] },
+    { "thoiGian": "[CẦN ĐIỀN]", "tieuDe": "Đồ án đáng nhớ nhất", "noiDung": "[CẦN ĐIỀN]", "anh": [] },
+    { "thoiGian": "[CẦN ĐIỀN]", "tieuDe": "Ngày tốt nghiệp", "noiDung": "[CẦN ĐIỀN]", "anh": [] }
+  ],
+  "camOn": "[CẦN ĐIỀN]"
+}

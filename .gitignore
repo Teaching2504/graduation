@@ -1,0 +1,9 @@
+private/
+*.csv
+service-account*.json
+*-firebase-adminsdk-*.json
+.env*
+node_modules/
+.firebase/
+*-debug.log
+.DS_Store
