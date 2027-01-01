@@ -1,9 +1,10 @@
 import { XEM_THU } from './cau-hinh.js';
 import { layHanhTrinh } from './du-lieu.js';
+import { dungAlbum } from './album.js';
 import { hienDan, tao } from './trang.js';
 
 const $ = (id) => document.getElementById(id);
-const ANH_MAU = ['san-truong', 'code', 'hoang-hon', 'cafe', 'huong-duong'];
+const ANH_MAU = ['05', '09', '16', '03', '01']; // tạm lấy trong album khi mốc chưa có ảnh
 const daDien = (chu) => Boolean(chu) && !chu.includes('[CẦN ĐIỀN]');
 
 function taoMoc(moc, i) {
@@ -20,7 +21,7 @@ function taoMoc(moc, i) {
   li.append(chu);
 
   const cacAnh = moc.anh?.length ? moc.anh.map((a) => `photos/${a}`)
-    : XEM_THU ? [`photos/mau/${ANH_MAU[i % ANH_MAU.length]}.webp`] : [];
+    : XEM_THU ? [`photos/album/${ANH_MAU[i % ANH_MAU.length]}.webp`] : [];
   if (cacAnh.length) {
     const hinh = tao('div', 'hinh');
     cacAnh.forEach((src, j) => {
@@ -38,11 +39,11 @@ function taoMoc(moc, i) {
   return li;
 }
 
-/** Dựng trang. Trả về false nếu chưa có mốc nào để hiện. */
+/** Dựng trang. Trả về false nếu chưa có mốc hay ảnh nào để hiện. */
 export async function dungHanhTrinh() {
-  const du = await layHanhTrinh();
+  const [du, coAlbum] = await Promise.all([layHanhTrinh(), dungAlbum()]);
   const cacMoc = (du?.moc ?? []).filter((m) => XEM_THU || daDien(m.noiDung));
-  if (!cacMoc.length) return false;
+  if (!cacMoc.length) return coAlbum;
   if (daDien(du.moDau)) $('mo-dau').textContent = du.moDau;
   if (daDien(du.camOn)) $('cam-on').textContent = du.camOn;
   const ds = cacMoc.map(taoMoc);

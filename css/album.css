@@ -1,0 +1,14 @@
+/* Album ảnh cuối trang Hành trình */
+.album{max-width:1180px;margin:56px auto 0;text-align:center}
+.album h2{margin:0 0 22px;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(40px,8vw,64px);line-height:1.25;color:#0B1A5C}
+.cac-anh{display:flex;align-items:flex-start;gap:14px}
+.cot-anh{flex:1;min-width:0;display:grid;gap:14px}
+.mot-anh{display:block;width:100%;padding:7px;border:0;border-radius:3px;background:#FFFDF6;box-shadow:0 1px 3px rgba(80,48,4,.3),0 8px 18px rgba(80,48,4,.22);cursor:zoom-in}
+.mot-anh img{display:block;width:100%;height:auto;background:#EBD9A8}
+.mot-anh:focus-visible{outline:3px solid #1841C2;outline-offset:2px}
+.album .nut{margin-top:26px}
+@media (hover:hover){.mot-anh{transition:transform .25s}.mot-anh:hover{transform:scale(1.02)}}
+@media (max-width:640px){.cac-anh,.cot-anh{gap:9px}.mot-anh{padding:5px}}
+.xem-anh{box-sizing:border-box;max-width:96vw;max-height:96vh;padding:0;border:0;background:none;text-align:center;overflow:visible}
+.xem-anh::backdrop{background:rgba(42,28,10,.86)}
+.xem-anh img{display:block;max-width:94vw;max-height:82vh;margin:0 auto 14px;border:8px solid #FFFDF6;box-sizing:border-box}

@@ -241,11 +241,13 @@ Lời nhắn chung theo nhóm nằm ở `content/loi-nhan-chung.json`. Thay `{te
 
 Phần này được ưu tiên hơn các mục phía trên nếu có chỗ khác nhau.
 
-- **Nền**: vàng gold, sang và gọn, thay cho nền vải xám trong `design/`. Ảnh xếp theo bố cục cố định: trái là chân dung cắt dán trước hai khung ảnh, phải là thông tin tốt nghiệp (`content/tot-nghiep.json`) và một hàng ba ảnh, chân màn hình là một dải phim. Không rải ảnh hay nét vẽ lộn xộn, không tia sáng. Font nền và tiêu đề: Playfair Display đi với Great Vibes. Phong bì và poster giữ nguyên thiết kế.
-- **Các trang**: Thiệp mời, Hành trình ("Thanh xuân ở Mở"), Tham dự ("Mình gặp nhau nha"), Lời chúc ("Góc thương gửi"). **Không cần mã vẫn xem được**, trừ việc trả lời tham dự và gửi lời chúc.
+- **Nền**: vàng gold, sang và gọn, thay cho nền vải xám trong `design/`. Ảnh xếp theo bố cục cố định: trái là hai khung ảnh ở trên và chân dung cắt dán ở dưới (không che khung), phải là thông tin tốt nghiệp (`content/tot-nghiep.json`) và một hàng ba ảnh, chân màn hình là một dải phim. Không rải ảnh hay nét vẽ lộn xộn, không tia sáng. Font: Be Vietnam Pro đi với chữ viết tay Great Vibes, không dùng chữ có chân. Phong bì và poster giữ nguyên thiết kế.
+- **Nền các trang Hành trình, Tham dự, Lời chúc**: giấy kem pastel loang nhẹ, mảng cong vàng mơ nhạt, ảnh Trinh cắt nền và vài đồ vật bay (mũ, hoa hướng dương, bằng). Trang Thiệp mời giữ nền vàng gold.
+- **Các trang**: Thiệp mời, Hành trình ("Thanh xuân ở Mở"), Tham dự, Lời chúc ("Góc thương gửi"). **Không cần mã vẫn xem được**, trừ việc trả lời tham dự.
+- **Album**: cuối trang Hành trình có album ảnh của Trinh, hiện 24 ảnh trước, bấm để xem thêm và bấm vào ảnh để phóng to.
 - **Khách không đến được** thì trang Tham dự mời họ gửi lời chúc và dẫn sang trang Lời chúc.
 - **Thiệp mời mọi người**: chưa có mã thì phong bì ghi "Mọi người" và mở ra thiệp chung lấy từ `content/thiep-chung.json`, có ngày giờ và địa điểm nhưng không có số điện thoại (thay cho mục "Mở web không có mã"). Không hiện tên hay thiệp riêng của bất kỳ khách nào.
-- **Nhập mã**: ô nhập mã nằm dưới phong bì chung, nhập đúng thì thư ghi tên khách. Link `?m=` vẫn mở thẳng thiệp riêng. Phải có mã mới gửi được lời chúc.
-- **Lời chúc hiện cho mọi người vào web** (thay cho mục 3.7). Khách tự ký tên hoặc để trống, và có ô "Chỉ để Trinh đọc". Không tự lấy tên trong danh sách khách để hiện lên tường.
-- **Khi làm Firestore**: lời chúc công khai phải nằm ở collection riêng với ID ngẫu nhiên. Tuyệt đối không dùng mã thiệp làm ID hay để mã trong dữ liệu, vì khách đọc được danh sách này sẽ mở được thiệp của người khác. Cần cách để Trinh ẩn lời chúc không phù hợp.
+- **Nhập mã**: ô nhập mã nằm dưới phong bì chung, nhập đúng thì thư ghi tên khách. Link `?m=` vẫn mở thẳng thiệp riêng. Lời chúc thì không cần mã, chỉ cần để lại tên.
+- **Lời chúc hiện cho mọi người vào web** (thay cho mục 3.7). Người gửi tự ghi tên (có mã thì được để trống) và chọn "Hiện cho mọi người cùng đọc" hoặc "Chỉ Tuyết Trinh đọc". Không tự lấy tên trong danh sách khách để hiện lên tường.
+- **Khi làm Firestore**: lời chúc công khai phải nằm ở collection riêng với ID ngẫu nhiên. Tuyệt đối không dùng mã thiệp làm ID hay để mã trong dữ liệu, vì khách đọc được danh sách này sẽ mở được thiệp của người khác. Cần cách để Trinh ẩn lời chúc không phù hợp. Vì ai cũng gửi được, rules phải giới hạn độ dài, kiểu dữ liệu, và chống gửi hàng loạt.
 - **Ảnh mẫu** trong `photos/mau/` và chỗ `[CẦN ĐIỀN]` chỉ hiện khi chạy trên máy, không hiện trên web thật.

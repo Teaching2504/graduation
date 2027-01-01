@@ -38,6 +38,13 @@ export async function layHanhTrinh() {
 
 // Tham dự và lời chúc: tạm lưu trong trình duyệt để xem thử. Giai đoạn 3 thay bằng Firestore,
 // giữ nguyên các hàm dưới. Mỗi khách một câu trả lời và một lời chúc, sửa lại được.
+
+/** Album: mỗi ảnh là [tên file, rộng, cao]. Chưa có thì trả về danh sách rỗng. */
+export async function layAlbum() {
+  const kq = await fetch('content/album.json').catch(() => null);
+  return kq?.ok ? kq.json() : [];
+}
+
 export async function layThamDu(ma) {
   return JSON.parse(localStorage.getItem(`tham-du:${ma}`));
 }
