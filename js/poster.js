@@ -1,6 +1,6 @@
 // Điền dữ liệu của khách vào poster.
 
-import { XEM_THU } from './cau-hinh.js?v=9';
+import { XEM_THU } from './cau-hinh.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 const THU = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];

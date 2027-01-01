@@ -1,6 +1,6 @@
 // Nền trang: thông tin tốt nghiệp và pháo giấy.
-import { XEM_THU } from './cau-hinh.js?v=9';
-import { layTotNghiep } from './du-lieu.js?v=9';
+import { XEM_THU } from './cau-hinh.js?v=10';
+import { layTotNghiep } from './du-lieu.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 const MAU = ['#F4CF6A', '#FFF6DC', '#C98F22', '#FFFFFF', '#1841C2', '#E9B94A'];
@@ -13,6 +13,50 @@ export async function dungNen() {
     const daDien = chu && !chu.includes('[CẦN ĐIỀN]');
     $(id).textContent = daDien ? chu : id === 'nien-khoa' && XEM_THU ? '20XX – 20XX' : '';
   }
+  catGiay();
+  new ResizeObserver(catGiay).observe(document.querySelector('.to-giay'));
+  document.fonts.addEventListener('loadingdone', catGiay);
+}
+
+/** Đo từng dòng chữ rồi cắt tờ giấy và viền nét đứt ôm theo. Điện thoại không có tờ giấy nên bỏ qua. */
+function catGiay() {
+  const to = document.querySelector('.to-giay');
+  const { offsetWidth: rong, offsetHeight: cao } = to;
+  if (!rong || getComputedStyle($('mat-giay')).display === 'none') return;
+  const dong = [...to.querySelectorAll('.le, .ho-ten, .nien-khoa, .nganh span')].filter((e) => e.textContent).map((e) => {
+    const r = document.createRange();
+    r.selectNodeContents(e);
+    // Hai vạch vàng cạnh niên khóa: mỗi bên 2.2em cộng khoảng cách .7em
+    const vach = e.id === 'nien-khoa' ? 2.9 * parseFloat(getComputedStyle(e).fontSize) : 0;
+    // Đang chạy hiệu ứng hiện ra thì vị trí của span tính theo thẻ p, phải cộng thêm
+    const tren = e.offsetTop + (e.offsetParent === to ? 0 : e.offsetParent.offsetTop);
+    return { tren, duoi: tren + e.offsetHeight, nua: r.getBoundingClientRect().width / 2 + vach };
+  });
+  if (!dong.length) return;
+  // Dòng ngắn kẹp giữa hai dòng dài thì nới ra, để giấy không bị thắt eo
+  const nua = dong.map((d, i) => Math.max(d.nua, Math.min(dong[i - 1]?.nua ?? 0, dong[i + 1]?.nua ?? 0)));
+  const le = innerHeight * 0.02;
+  $('duong-cat').setAttribute('d', duongOm(dong, nua, rong / 2, le));
+  $('vien-dut').setAttribute('d', duongOm(dong, nua, rong / 2, le + innerHeight * 0.014));
+  const du = le * 3;
+  $('van-giay').setAttribute('transform', `translate(${-du} ${-du}) scale(${(rong + 2 * du) / 400} ${(cao + 2 * du) / 250})`);
+}
+
+/** Đường bao quanh các dòng chữ canh giữa, chừa lề, mép hơi lệch như cắt tay. */
+function duongOm(dong, nua, giua, le) {
+  const LECH = [0.25, -0.3, 0.1, 0.35, -0.2, 0.3, -0.1, 0.2, -0.35, 0.15];
+  // Mép ngang giữa dòng i và i + 1: dòng rộng hơn được chừa lề, dòng hẹp hơn lùi lại
+  const mep = (i) => {
+    if (i < 0) return dong[0].tren - 0.6 * le;
+    if (i === dong.length - 1) return dong[i].duoi + 0.6 * le;
+    return (dong[i].duoi + dong[i + 1].tren) / 2 + 0.6 * le * Math.sign(nua[i] - nua[i + 1]);
+  };
+  const canh = (ben) => dong.flatMap((_, i) => {
+    const x = (k) => giua + ben * (nua[i] + le * (1 + LECH[(i * 2 + k + (ben > 0 ? 0 : 5)) % LECH.length]));
+    return [[x(0), mep(i - 1)], [x(1), mep(i)]];
+  });
+  const diem = [...canh(1), ...canh(-1).reverse()];
+  return `M${diem.map((d) => d.map((n) => n.toFixed(1)).join(' ')).join('L')}Z`;
 }
 
 /** Vài mảnh giấy rơi chậm phía sau, bằng CSS cho nhẹ máy. */

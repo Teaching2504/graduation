@@ -1,7 +1,7 @@
 // Mở và đóng phong bì: bước 0 (đóng) -> 1 (nắp mở, poster trượt ra) -> 2 (poster vừa màn hình).
 // Thời lượng và độ trễ từng lớp nằm trong css/phong-bi.css.
 
-import { banPhao } from './nen.js?v=9';
+import { banPhao } from './nen.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 const CHO_MO = 2300;   // từ lúc chạm tới lúc poster bắt đầu phóng to
@@ -28,7 +28,9 @@ function tinhViTri(W, H) {
     // Ô nhập mã và ba nút phải nằm trọn phía trên dải phim: thiếu chỗ thì nhích lên rồi thu nhỏ phong bì
     formCao = $('nhap-ma').offsetHeight || formCao;
     const phim = document.querySelector('.phim');
-    const goiYMax = (phim?.offsetHeight ? phim.offsetTop - 16 : H - 8) - formCao;
+    const ghep = $('ghep-nho'); // điện thoại: chừa cả chỗ chân dung ló lên
+    const day = Math.min(phim?.offsetHeight ? phim.offsetTop - 16 : H - 8, ghep.offsetHeight ? ghep.offsetTop - 10 : H);
+    const goiYMax = day - formCao;
     if (tam + 206 * k > goiYMax) {
       const tren = W < 1000 ? Math.max(66, tam - 184 * k) : 72;
       k = Math.min(k, (goiYMax - tren) / 390);

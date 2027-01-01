@@ -1,7 +1,7 @@
 // Trang xác nhận tham dự. Chỉ khách có mã thiệp mới trả lời được, và sửa lại được.
-import { guiThamDu, layLoiChucCuaToi, layThamDu } from './du-lieu.js?v=9';
-import { gioVN } from './poster.js?v=9';
-import { hoa } from './trang.js?v=9';
+import { guiThamDu, layLoiChucCuaToi, layThamDu } from './du-lieu.js?v=10';
+import { gioVN } from './poster.js?v=10';
+import { hoa } from './trang.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 let thiep;

@@ -28,6 +28,7 @@ export function capNhatThanh() {
 export const moCacTrang = hien;
 
 addEventListener('hashchange', hien);
+addEventListener('scroll', () => document.body.toggleAttribute('data-da-cuon', scrollY > 30), { passive: true });
 
 const theoDoi = 'IntersectionObserver' in window && new IntersectionObserver((ds) => {
   ds.forEach((d) => {

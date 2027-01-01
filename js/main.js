@@ -1,12 +1,12 @@
-import { layThiep, layThiepChung } from './du-lieu.js?v=9';
-import { dungHanhTrinh } from './hanh-trinh.js?v=9';
-import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=9';
-import { banPhao, dungNen } from './nen.js?v=9';
-import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=9';
-import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=9';
-import { batNutTai } from './tai-thu.js?v=9';
-import { dungThamDu } from './tham-du.js?v=9';
-import { capNhatThanh, moCacTrang } from './trang.js?v=9';
+import { layThiep, layThiepChung } from './du-lieu.js?v=10';
+import { dungHanhTrinh } from './hanh-trinh.js?v=10';
+import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=10';
+import { banPhao, dungNen } from './nen.js?v=10';
+import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=10';
+import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=10';
+import { batNutTai } from './tai-thu.js?v=10';
+import { dungThamDu } from './tham-du.js?v=10';
+import { capNhatThanh, moCacTrang } from './trang.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 
