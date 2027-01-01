@@ -25,15 +25,15 @@ export async function layThiep(ma) {
 
 /** Thiệp mời chung cho người chưa có mã. Không chứa số điện thoại. */
 export async function layThiepChung() {
-  return docJson('content/thiep-chung.json').catch(() => null);
+  return docJson('content/general-invitation.json').catch(() => null);
 }
 
 export async function layTotNghiep() {
-  return docJson('content/tot-nghiep.json').catch(() => null);
+  return docJson('content/graduation.json').catch(() => null);
 }
 
 export async function layHanhTrinh() {
-  return docJson('content/hanh-trinh.json').catch(() => null);
+  return docJson('content/journey.json').catch(() => null);
 }
 
 // Tham dự và lời chúc: tạm lưu trong trình duyệt để xem thử. Giai đoạn 3 thay bằng Firestore,

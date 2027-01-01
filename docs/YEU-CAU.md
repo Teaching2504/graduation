@@ -65,7 +65,7 @@ Dùng font trong `design/fonts/`, không tải từ Google Fonts.
 
 ### 3.4 Hành trình đại học
 
-- Các mốc theo thời gian, lấy từ `content/hanh-trinh.json`: thời gian, tiêu đề, vài câu kể, ảnh.
+- Các mốc theo thời gian, lấy từ `content/journey.json`: thời gian, tiêu đề, vài câu kể, ảnh.
 - Hiện dần nhẹ nhàng khi cuộn tới. Nội dung vẫn phải đọc được nếu hiệu ứng không chạy.
 - Phong cách nối tiếp poster: ảnh viền trắng nghiêng nhẹ, nền giấy nhạt, sao vàng dùng ít.
 
@@ -204,7 +204,7 @@ Viết `scripts/nhap-khach.mjs` (Node, firebase-admin, khóa ở `private/servic
 - Mặc định chỉ in ra những gì sẽ thay đổi. Thêm `--ghi` mới ghi thật.
 - Chạy lại nhiều lần được, không đụng tới câu trả lời và lời chúc đã có. Khách bị xóa khỏi sheet thì liệt kê ra để Trinh quyết định, không tự xóa.
 
-Lời nhắn chung theo nhóm nằm ở `content/loi-nhan-chung.json`. Thay `{ten}`, `{goi}`, `{xung}` và viết hoa chữ đầu câu.
+Lời nhắn chung theo nhóm nằm ở `content/group-messages.json`. Thay `{ten}`, `{goi}`, `{xung}` và viết hoa chữ đầu câu.
 
 ## 6. Trang quản lý `quan-ly.html`
 
@@ -234,20 +234,20 @@ Lời nhắn chung theo nhóm nằm ở `content/loi-nhan-chung.json`. Thay `{te
 
 - Ngày giờ chính thức và số điện thoại thật. Thông tin trong `design/` là mẫu.
 - 7 ảnh cho poster.
-- Nội dung hành trình trong `content/hanh-trinh.json`.
+- Nội dung hành trình trong `content/journey.json`.
 - Xác nhận hình nơ được phép dùng. Hình giống ảnh xem trước của một trang bán ảnh.
 
 ## 10. Thay đổi Trinh đã chốt (29/12/2026)
 
 Phần này được ưu tiên hơn các mục phía trên nếu có chỗ khác nhau.
 
-- **Nền**: vàng gold, sang và gọn, thay cho nền vải xám trong `design/`. Ảnh xếp theo bố cục cố định: ảnh tập thể mờ phủ kín phía sau; trái là nhóm bạn cắt nền, chân dung cắt dán và hai khung ảnh; phải là chữ đặt thẳng trên mảng nâu trầm mờ, không có tờ giấy (thông tin từ `content/tot-nghiep.json`: "Lễ tốt nghiệp" và niên khóa màu trắng bằng Archivo, tên màu vàng nắng bằng Great Vibes chếch lên, ngành và trường màu trắng nép dưới bên phải bằng Bricolage Grotesque), hàng ba ảnh và nhóm bạn cắt nền; một dải phim trắng lớn ở chân màn hình và một dải nhỏ hơn luồn phía sau. Không rải ảnh hay nét vẽ lộn xộn, không tia sáng. Font: Be Vietnam Pro đi với chữ viết tay Great Vibes, không dùng chữ có chân. Phong bì và poster giữ nguyên thiết kế.
+- **Nền**: vàng gold, sang và gọn, thay cho nền vải xám trong `design/`. Ảnh xếp theo bố cục cố định: ảnh tập thể mờ phủ kín phía sau; trái là nhóm bạn cắt nền, chân dung cắt dán và hai khung ảnh; phải là chữ đặt thẳng trên mảng nâu trầm mờ, không có tờ giấy (thông tin từ `content/graduation.json`: "Lễ tốt nghiệp" và niên khóa màu trắng bằng Archivo, tên màu vàng nắng bằng Great Vibes chếch lên, ngành và trường màu trắng nép dưới bên phải bằng Bricolage Grotesque), hàng ba ảnh và nhóm bạn cắt nền; một dải phim trắng lớn ở chân màn hình và một dải nhỏ hơn luồn phía sau. Không rải ảnh hay nét vẽ lộn xộn, không tia sáng. Font: Be Vietnam Pro đi với chữ viết tay Great Vibes, không dùng chữ có chân. Phong bì và poster giữ nguyên thiết kế.
 - **Trang thiệp trên điện thoại**: ảnh ghép (chân dung, hai nhóm bạn, năm khung ảnh) nằm ngay dưới phong bì, kéo xuống để xem; chân dung ló lên ở cuối màn hình đầu. Mở thư thì phần này ẩn đi.
 - **Nền các trang Hành trình, Tham dự, Lời chúc**: giấy kem pastel loang nhẹ, mảng cong vàng mơ nhạt, ảnh Trinh cắt nền và vài đồ vật bay (mũ, hoa hướng dương, bằng). Trang Thiệp mời giữ nền vàng gold.
 - **Các trang**: Thiệp mời, Hành trình ("Thanh xuân ở Mở"), Tham dự, Lời chúc ("Góc thương gửi"). **Không cần mã vẫn xem được**, trừ việc trả lời tham dự.
 - **Album**: cuối trang Hành trình có album ảnh của Trinh, hiện 24 ảnh trước, bấm để xem thêm và bấm vào ảnh để phóng to.
 - **Khách không đến được** thì trang Tham dự mời họ gửi lời chúc và dẫn sang trang Lời chúc.
-- **Thiệp mời mọi người**: chưa có mã thì phong bì ghi "Mọi người" và mở ra thiệp chung lấy từ `content/thiep-chung.json`, có ngày giờ và địa điểm nhưng không có số điện thoại (thay cho mục "Mở web không có mã"). Không hiện tên hay thiệp riêng của bất kỳ khách nào.
+- **Thiệp mời mọi người**: chưa có mã thì phong bì ghi "Mọi người" và mở ra thiệp chung lấy từ `content/general-invitation.json`, có ngày giờ và địa điểm nhưng không có số điện thoại (thay cho mục "Mở web không có mã"). Không hiện tên hay thiệp riêng của bất kỳ khách nào.
 - **Nhập mã**: ô nhập mã nằm dưới phong bì chung, nhập đúng thì thư ghi tên khách. Link `?m=` vẫn mở thẳng thiệp riêng. Lời chúc thì không cần mã, chỉ cần để lại tên.
 - **Lời chúc hiện cho mọi người vào web** (thay cho mục 3.7). Người gửi tự ghi tên (có mã thì được để trống) và chọn "Hiện cho mọi người cùng đọc" hoặc "Chỉ Tuyết Trinh đọc". Không tự lấy tên trong danh sách khách để hiện lên tường. Khách chọn một trong 6 màu giấy pastel (hồng, xanh dương, vàng, xanh lá, tím, cam đào), bấm vào thì lật ra mặt sau là hình, bấm nữa thì lật lại. Khách chèn được một hình; không có thì mặt sau là ảnh trong album của Trinh.
 - **Khi làm Firestore**: lời chúc công khai phải nằm ở collection riêng với ID ngẫu nhiên. Tuyệt đối không dùng mã thiệp làm ID hay để mã trong dữ liệu, vì khách đọc được danh sách này sẽ mở được thiệp của người khác. Cần cách để Trinh ẩn lời chúc không phù hợp. Hình khách gửi đã thu nhỏ dưới 300 KB dạng data URL nên lưu thẳng trong document, không cần Firebase Storage; hình phải được Trinh duyệt rồi mới hiện công khai. Vì ai cũng gửi được, rules phải giới hạn độ dài, kiểu dữ liệu, và chống gửi hàng loạt.

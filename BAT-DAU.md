@@ -38,7 +38,7 @@ Chỉ sửa đúng chỗ này: [mô tả hoặc dán ảnh]. Các phần khác g
 
 ## 4. Việc của bạn
 
-- [ ] Điền `content/hanh-trinh.json`.
+- [ ] Điền `content/journey.json`.
 - [ ] Sửa `private/su-kien.json`: ngày giờ, số điện thoại thật.
 - [ ] Bỏ 7 ảnh vào `photos/`: `poster-1.jpg` đến `poster-6.jpg` và `poster-chinh.png` (đã tách nền).
 - [ ] Điền khách vào Google Sheet, tải tab Khach moi thành CSV, lưu vào `private/khach-moi.csv`.

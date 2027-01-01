@@ -17,7 +17,7 @@ function taoMoc(moc, i) {
   chu.append(tao('h2', '', moc.tieuDe));
   chu.append(daDien(moc.noiDung)
     ? tao('p', '', moc.noiDung)
-    : tao('p', 'cho-dien', 'Chờ Tuyết Trinh kể: điền 2 đến 4 câu trong content/hanh-trinh.json'));
+    : tao('p', 'cho-dien', 'Chờ Tuyết Trinh kể: điền 2 đến 4 câu trong content/journey.json'));
   li.append(chu);
 
   const cacAnh = moc.anh?.length ? moc.anh.map((a) => `photos/${a}`)
