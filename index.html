@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trinh có thư mời gửi bạn</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E2B652">
+<link rel="icon" href="assets/sao-g5a.webp">
+<link rel="preload" href="assets/no.webp" as="image">
+<link rel="preload" href="assets/giay.webp" as="image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/nen.css">
+<link rel="stylesheet" href="css/poster.css">
+<link rel="stylesheet" href="css/phong-bi.css">
+<link rel="stylesheet" href="css/trang.css">
+<link rel="stylesheet" href="css/tham-du.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-trang="thiep">
+<!-- Nền dùng chung cho mọi trang. Tên các ảnh xem photos/README.txt -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="tim" d="M50 88Q8 58 10 32Q14 8 34 12Q48 16 50 32Q54 14 70 12Q92 12 90 36Q86 62 50 88Z"/>
+  <g id="cuoi"><path d="M50 8Q92 8 92 50Q91 92 49 92Q8 90 8 49Q9 9 50 8Z"/><path d="M35 36V44M65 36V44M28 58Q50 82 73 57"/></g>
+  <path id="may-bay" d="M6 50L94 12L64 88L44 60ZM44 60L94 12M44 60L42 84L54 72"/>
+</defs></svg>
+<div class="nen" id="nen" aria-hidden="true">
+  <div class="canh-truong"><div class="o-anh" data-anh="photos/nen-truong.jpg" data-mau="truong.webp"></div></div>
+  <div class="phu-sang"></div>
+  <div class="cum-trai"><div class="khung-anh k1"><div class="o-anh" data-anh="photos/nen-1.jpg" data-mau="san-truong.webp"></div></div><div class="khung-anh k2"><div class="o-anh" data-anh="photos/nen-2.jpg" data-mau="thu-vien.webp"></div></div></div>
+  <div class="cot-phai">
+    <p class="le">Lễ tốt nghiệp</p>
+    <p class="ho-ten"><span>TUYẾT</span> <span>TRINH</span></p>
+    <p class="nien-khoa" id="nien-khoa"></p>
+    <p class="nganh"><span id="nganh"></span><br><span id="truong"></span></p>
+    <div class="hang-anh"><div class="khung-anh"><div class="o-anh" data-anh="photos/nen-3.jpg" data-mau="huong-duong.webp"></div></div><div class="khung-anh"><div class="o-anh" data-anh="photos/nen-4.jpg" data-mau="cafe.webp"></div></div><div class="khung-anh"><div class="o-anh" data-anh="photos/nen-5.jpg" data-mau="hoang-hon.webp"></div></div></div>
+  </div>
+  <div class="chan-dung"><div class="o-anh" data-anh="photos/nen-chinh.webp" data-mau="chinh.svg"></div></div>
+  <div class="phim"><div class="cuon"><div class="o-anh" data-anh="photos/phim-1.jpg" data-mau="giang-duong.webp"></div><div class="o-anh" data-anh="photos/phim-2.jpg" data-mau="ban-hoc.webp"></div><div class="o-anh" data-anh="photos/phim-3.jpg" data-mau="hoang-hon.webp"></div><div class="o-anh" data-anh="photos/phim-4.jpg" data-mau="san-truong.webp"></div><div class="o-anh" data-anh="photos/phim-5.jpg" data-mau="thu-vien.webp"></div><div class="o-anh" data-anh="photos/phim-6.jpg" data-mau="cafe.webp"></div><div class="o-anh" data-anh="photos/phim-7.jpg" data-mau="code.webp"></div><div class="o-anh" data-anh="photos/phim-8.jpg" data-mau="sai-gon.webp"></div><div class="o-anh" data-anh="photos/phim-1.jpg" data-mau="giang-duong.webp"></div><div class="o-anh" data-anh="photos/phim-2.jpg" data-mau="ban-hoc.webp"></div><div class="o-anh" data-anh="photos/phim-3.jpg" data-mau="hoang-hon.webp"></div><div class="o-anh" data-anh="photos/phim-4.jpg" data-mau="san-truong.webp"></div><div class="o-anh" data-anh="photos/phim-5.jpg" data-mau="thu-vien.webp"></div><div class="o-anh" data-anh="photos/phim-6.jpg" data-mau="cafe.webp"></div><div class="o-anh" data-anh="photos/phim-7.jpg" data-mau="code.webp"></div><div class="o-anh" data-anh="photos/phim-8.jpg" data-mau="sai-gon.webp"></div></div></div>
+</div>
+<canvas id="phao-giay" aria-hidden="true"></canvas>
+
+<nav class="dieu-huong" id="dieu-huong" aria-label="Các trang">
+  <a href="#thiep">Thiệp<span class="du">&nbsp;mời</span></a>
+  <a href="#hanh-trinh" id="link-hanh-trinh">Hành trình</a>
+  <a href="#tham-du">Tham dự</a>
+  <a href="#loi-chuc">Lời chúc</a>
+</nav>
+<main>
+
+<!-- data-buoc: 0 đóng, 1 poster trượt ra, 2 poster vừa màn hình. Xem js/phong-bi.js -->
+<section class="san-khau" id="san-khau" data-buoc="0" data-chieu="mo" aria-label="Thư mời">
+  <div class="phong-bi">
+    <div class="than giay"></div>
+    <div class="long-thu lot"></div>
+
+    <div class="to-poster" id="to-poster" inert>
+      <article class="poster" id="poster">
+        <div class="cham-bi" aria-hidden="true"></div>
+
+        <div class="anh-phu a1"><div class="khung"><div class="o-anh" data-anh="photos/poster-1.jpg" data-mau="thu-vien.webp"></div></div></div>
+        <div class="anh-phu a2"><div class="khung"><div class="o-anh" data-anh="photos/poster-2.jpg" data-mau="huong-duong.webp"></div></div></div>
+        <div class="anh-phu a3"><div class="khung"><div class="o-anh" data-anh="photos/poster-3.jpg" data-mau="ban-hoc.webp"></div></div></div>
+        <div class="anh-phu a4"><div class="khung"><div class="o-anh" data-anh="photos/poster-4.jpg" data-mau="sai-gon.webp"></div></div></div>
+        <div class="anh-phu a5"><div class="khung"><div class="o-anh" data-anh="photos/poster-5.jpg" data-mau="giang-duong.webp"></div></div></div>
+        <div class="anh-phu a6"><div class="khung"><div class="o-anh" data-anh="photos/poster-6.jpg" data-mau="cafe.webp"></div></div></div>
+        <div class="anh-chinh"><div class="o-anh" data-anh="photos/poster-chinh.webp" data-mau="chinh.svg" data-mo-ta="Ảnh Tuyết Trinh"></div></div>
+
+        <header class="loi-moi">
+          <p class="ai-moi">Tuyết Trinh thương mời</p>
+          <div class="bang-ten"><p id="poster-ten"></p></div>
+          <div class="den-du"><p>đến chung vui trong ngày</p></div>
+        </header>
+
+        <svg class="ngoi-sao s1" aria-hidden="true" width="220" height="220" viewBox="-100 -100 200 200"><path transform="rotate(-8)" d="M0 -100L20 -24L96 -10L26 18L8 100L-20 26L-100 12L-24 -20Z" stroke-width="3"/></svg>
+        <svg class="ngoi-sao s2" aria-hidden="true" width="144" height="144" viewBox="-104 -104 208 208"><path transform="rotate(8)" d="M0 -100L24.7 -34L95.1 -30.9L39.9 13L58.8 80.9L0 42L-58.8 80.9L-39.9 13L-95.1 -30.9L-24.7 -34Z" stroke-width="4"/></svg>
+        <svg class="ngoi-sao s3" aria-hidden="true" width="90" height="90" viewBox="-100 -100 200 200"><path transform="rotate(6)" d="M0 -100L20 -24L96 -10L26 18L8 100L-20 26L-100 12L-24 -20Z" stroke-width="3"/></svg>
+
+        <div class="tieu-de">
+          <h1>LỄ TỐT NGHIỆP</h1>
+          <p>Tuyết Trinh</p>
+        </div>
+
+        <!-- Nội dung các khung do js/poster.js điền từ dữ liệu thiệp -->
+        <div class="thong-tin">
+          <section><h2>Thời gian</h2><div id="poster-thoi-gian"></div></section>
+          <section><h2>Địa điểm</h2><div id="poster-dia-diem"></div></section>
+          <section><h2>Liên hệ</h2><div id="poster-lien-he"></div></section>
+          <section><h2>Địa điểm gửi xe</h2><div id="poster-gui-xe"></div></section>
+        </div>
+      </article>
+    </div>
+
+    <div class="tui"><div class="tui-giay giay">
+      <svg aria-hidden="true" width="350" height="368" viewBox="0 0 350 368">
+        <path d="M0 0L175 170L0 368Z" fill="#4A62B8" opacity=".07"/><path d="M350 0L175 170L350 368Z" fill="#4A62B8" opacity=".12"/>
+        <path d="M3 366L153 150M347 366L197 150" stroke="#4A62B8" stroke-opacity=".30" stroke-width="1.5"/><path d="M4 368L154 152M346 368L196 152" stroke="#FFF" stroke-opacity=".85" stroke-width="1.5"/>
+      </svg>
+    </div></div>
+    <div class="cac-sao" aria-hidden="true">
+      <img src="assets/sao-g5a.webp" alt="" style="--x:13px;--y:217px;--c:46px;--r:-8deg">
+      <img src="assets/sao-g4b.webp" alt="" style="--x:51px;--y:195px;--c:18px;--r:8deg">
+      <img src="assets/sao-gd.webp" alt="" style="--x:9px;--y:195px;--c:22px;--r:0deg">
+      <img src="assets/sao-g5c.webp" alt="" style="--x:47px;--y:271px;--c:22px;--r:14deg">
+      <img src="assets/sao-g4a.webp" alt="" style="--x:12px;--y:276px;--c:20px;--r:0deg">
+      <img src="assets/sao-g5b.webp" alt="" style="--x:294px;--y:212px;--c:40px;--r:10deg">
+      <img src="assets/sao-g4a.webp" alt="" style="--x:324px;--y:186px;--c:20px;--r:6deg">
+      <img src="assets/sao-g5c.webp" alt="" style="--x:280px;--y:258px;--c:20px;--r:-10deg">
+      <img src="assets/sao-g4b.webp" alt="" style="--x:320px;--y:266px;--c:20px;--r:0deg">
+      <img src="assets/sao-gd.webp" alt="" style="--x:289px;--y:193px;--c:22px;--r:40deg">
+    </div>
+
+    <div class="nap">
+      <div class="mat mat-ngoai"><div class="hinh-nap giay-nap"></div></div>
+      <div class="mat">
+        <svg aria-hidden="true" width="350" height="182" viewBox="0 0 350 182"><defs><linearGradient id="kim" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#C08A24"/><stop offset=".3" stop-color="#F3D588"/><stop offset=".55" stop-color="#B98320"/><stop offset=".8" stop-color="#F6DC96"/><stop offset="1" stop-color="#C08A24"/></linearGradient></defs><path d="M17 10L160 157Q175 171 190 157L333 10" fill="none" stroke="url(#kim)" stroke-width="1.8"/></svg>
+        <img class="logo" src="assets/logo.webp" alt="Logo Trường Đại học Mở TP. Hồ Chí Minh">
+      </div>
+      <div class="mat mat-trong"><div><div class="hinh-nap giay-nap"></div><div class="lot-nap lot"></div></div></div>
+    </div>
+
+    <div class="nguoi-nhan mo-dan" id="nguoi-nhan" hidden>
+      <p class="thuong-gui">Thương gửi</p>
+      <p class="ten" id="phong-bi-ten"></p>
+    </div>
+    <img class="no mo-dan" src="assets/no.webp" alt="">
+    <button type="button" class="nut-mo" id="nut-mo" aria-label="Mở thiệp" hidden></button>
+  </div>
+
+  <p class="goi-y mo-dan" id="goi-y" role="status"></p>
+  <button type="button" class="nut-dong" id="nut-dong" hidden>Đóng thư</button>
+  <a class="nut-tham-du" id="nut-tham-du" href="#tham-du" hidden>Báo tham dự nè</a>
+  <form class="nhap-ma" id="nhap-ma" hidden>
+    <label for="o-ma">Có mã riêng? Nhập để thư ghi tên bạn</label>
+    <div><input id="o-ma" name="m" type="text" placeholder="Mã 12 ký tự" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required><button class="nut" id="nut-ma">Nhận thư</button></div>
+    <p id="bao-ma" role="status">Nhập mã qua tin nhắn Tuyết Trinh gửi người thương nhaaaa</p>
+    <!-- Chưa có mã vẫn xem được ba mục này -->
+    <nav class="xem-ngay" aria-label="Xem ngay không cần mã">
+      <button type="button" id="mo-chung">Thiệp mời mọi người</button>
+      <a href="#hanh-trinh" id="the-hanh-trinh">Hành trình đại học</a>
+      <a href="#loi-chuc">Lời chúc mọi người</a>
+    </nav>
+  </form>
+  <noscript><p class="can-js">Bạn mở link bằng Chrome hoặc Safari giúp Trinh nha.</p></noscript>
+</section>
+
+<section class="trang" id="hanh-trinh-trang" hidden>
+  <header class="trang-dau">
+    <h1>Thanh xuân ở Mở</h1>
+    <p class="chu-ky">Hành trình đại học của Tuyết Trinh</p>
+    <p id="mo-dau"></p>
+  </header>
+  <ol class="cac-moc" id="cac-moc"></ol>
+  <p class="cam-on" id="cam-on"></p>
+</section>
+
+<section class="trang" id="tham-du-trang" hidden>
+  <header class="trang-dau">
+    <h1>Mình gặp nhau nha</h1>
+    <p class="chu-ky">Báo Trinh một tiếng để Trinh giữ chỗ</p>
+  </header>
+  <p class="can-ma" id="can-ma-tham-du">Muốn báo cho Trinh? <a href="#thiep">Nhập mã thiệp của bạn</a> nha.</p>
+  <form class="hop" id="form-tham-du" hidden>
+    <fieldset>
+      <legend id="hoi-tham-du"></legend>
+      <div class="lua-chon">
+        <label style="--m:#B07A1E;--n:#FFF0C2"><input type="radio" name="tra-loi" value="co"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cuoi"/></svg><span id="chu-co"></span></label>
+        <label style="--m:#1841C2;--n:#E6EDFF"><input type="radio" name="tra-loi" value="chuaChac"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#may-bay"/></svg><span id="chu-chua-chac"></span></label>
+        <label style="--m:#A8443A;--n:#FCE8DC"><input type="radio" name="tra-loi" value="khong"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tim"/></svg><span id="chu-khong"></span></label>
+      </div>
+    </fieldset>
+    <div class="so-nguoi" id="hoi-so-nguoi" hidden>
+      <span id="chu-so-nguoi"></span>
+      <div><button type="button" id="bot-nguoi" aria-label="Bớt một người">−</button><output id="so-nguoi" aria-live="polite">1</output><button type="button" id="them-nguoi" aria-label="Thêm một người">+</button></div>
+    </div>
+    <button class="nut gui" id="nut-tham-du-gui" disabled>Gửi câu trả lời</button>
+    <p class="bao" id="bao-tham-du" role="status"></p>
+  </form>
+  <div class="hop dap" id="dap" hidden>
+    <h2 id="dap-tieu-de" tabindex="-1"></h2>
+    <p id="dap-noi-dung"></p>
+    <div class="cac-nut">
+      <a class="nut" id="dap-viet-chuc" href="#loi-chuc"></a>
+      <button type="button" class="nut phu" id="sua-tham-du">Sửa câu trả lời</button>
+    </div>
+  </div>
+</section>
+
+<section class="trang" id="loi-chuc-trang" hidden>
+  <header class="trang-dau">
+    <h1>Góc thương gửi</h1>
+    <p class="chu-ky">Lời chúc của mọi người dành cho Trinh</p>
+  </header>
+  <p class="can-ma" id="can-ma">Muốn gửi lời chúc cho Trinh? <a href="#thiep">Nhập mã thiệp của bạn</a> nha.</p>
+  <form class="viet-chuc" id="viet-chuc" hidden>
+    <label for="noi-dung" id="nhan-chuc"></label>
+    <textarea id="noi-dung" maxlength="500" required></textarea>
+    <p class="dem" id="dem"></p>
+    <label for="ky-ten">Ký tên (không bắt buộc)</label>
+    <input type="text" id="ky-ten" maxlength="40" autocomplete="off">
+    <label class="rieng"><input type="checkbox" id="rieng"> Chỉ để Trinh đọc</label>
+    <p class="ghi-chu">Nếu không chọn ô này, lời chúc và tên ký sẽ hiện cho tất cả mọi người vào web.</p>
+    <button class="nut" id="nut-gui">Gửi lời chúc</button>
+    <p class="bao" id="bao-chuc" role="status"></p>
+  </form>
+  <ul class="tuong" id="tuong"></ul>
+  <p class="trong" id="tuong-trong" hidden>Chưa có lời chúc nào. Viết lời đầu tiên nha!</p>
+</section>
+
+</main>
+</body>
+</html>

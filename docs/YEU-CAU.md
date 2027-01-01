@@ -241,9 +241,11 @@ Lời nhắn chung theo nhóm nằm ở `content/loi-nhan-chung.json`. Thay `{te
 
 Phần này được ưu tiên hơn các mục phía trên nếu có chỗ khác nhau.
 
-- **Nền**: vàng pastel có tia sáng, cánh hoa rơi, ảnh treo và đồ trang trí, thay cho nền vải xám trong `design/`. Phong bì và poster giữ nguyên thiết kế.
-- **Ba trang**: Thiệp mời, Hành trình ("Thanh xuân ở Mở"), Lời chúc ("Góc thương gửi"), chuyển bằng thanh ở đầu màn hình. Chỉ vào được khi có mã thiệp.
-- **Nhập mã**: mở web không có mã thì hiện ô nhập mã dưới phong bì không tên. Link `?m=` vẫn mở thẳng thiệp.
-- **Lời chúc hiện cho mọi khách** (thay cho mục 3.7). Khách tự ký tên hoặc để trống, và có ô "Chỉ để Trinh đọc". Không tự lấy tên trong danh sách khách để hiện lên tường.
+- **Nền**: vàng gold, sang và gọn, thay cho nền vải xám trong `design/`. Ảnh xếp theo bố cục cố định: trái là chân dung cắt dán trước hai khung ảnh, phải là thông tin tốt nghiệp (`content/tot-nghiep.json`) và một hàng ba ảnh, chân màn hình là một dải phim. Không rải ảnh hay nét vẽ lộn xộn, không tia sáng. Font nền và tiêu đề: Playfair Display đi với Great Vibes. Phong bì và poster giữ nguyên thiết kế.
+- **Các trang**: Thiệp mời, Hành trình ("Thanh xuân ở Mở"), Tham dự ("Mình gặp nhau nha"), Lời chúc ("Góc thương gửi"). **Không cần mã vẫn xem được**, trừ việc trả lời tham dự và gửi lời chúc.
+- **Khách không đến được** thì trang Tham dự mời họ gửi lời chúc và dẫn sang trang Lời chúc.
+- **Thiệp mời mọi người**: chưa có mã thì phong bì ghi "Mọi người" và mở ra thiệp chung lấy từ `content/thiep-chung.json`, có ngày giờ và địa điểm nhưng không có số điện thoại (thay cho mục "Mở web không có mã"). Không hiện tên hay thiệp riêng của bất kỳ khách nào.
+- **Nhập mã**: ô nhập mã nằm dưới phong bì chung, nhập đúng thì thư ghi tên khách. Link `?m=` vẫn mở thẳng thiệp riêng. Phải có mã mới gửi được lời chúc.
+- **Lời chúc hiện cho mọi người vào web** (thay cho mục 3.7). Khách tự ký tên hoặc để trống, và có ô "Chỉ để Trinh đọc". Không tự lấy tên trong danh sách khách để hiện lên tường.
 - **Khi làm Firestore**: lời chúc công khai phải nằm ở collection riêng với ID ngẫu nhiên. Tuyệt đối không dùng mã thiệp làm ID hay để mã trong dữ liệu, vì khách đọc được danh sách này sẽ mở được thiệp của người khác. Cần cách để Trinh ẩn lời chúc không phù hợp.
 - **Ảnh mẫu** trong `photos/mau/` và chỗ `[CẦN ĐIỀN]` chỉ hiện khi chạy trên máy, không hiện trên web thật.

@@ -1,0 +1,18 @@
+{
+  "ghiChu": "Thiệp mời chung, ai vào web cũng xem được kể cả khi chưa có mã. File này công khai nên KHÔNG ghi số điện thoại. Đổi giờ hay địa điểm thì sửa cả ở đây và private/su-kien.json.",
+  "ten": "Mọi người",
+  "goi": "bạn",
+  "xung": "mình",
+  "suKien": {
+    "batDau": "2027-06-19T16:00:00+07:00",
+    "ketThuc": "2027-06-19T17:30:00+07:00",
+    "diaDiem": { "ten": "Trường Đại học Mở TP.HCM", "diaChi": "97 Võ Văn Tần, phường Xuân Hòa" },
+    "lienHe": [],
+    "guiXe": [
+      { "ten": "Nhà xe của trường", "diaChi": "97 Võ Văn Tần" },
+      { "ten": "Công viên Tao Đàn", "diaChi": "Trương Định" },
+      { "ten": "Cao ốc 123 (OCB)", "diaChi": "123 Võ Văn Tần" },
+      { "ten": "Nhà hàng Hòa Bình", "diaChi": "60 Võ Văn Tần" }
+    ]
+  }
+}
