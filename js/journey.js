@@ -1,7 +1,7 @@
-import { XEM_THU } from './cau-hinh.js?v=11';
-import { layHanhTrinh } from './du-lieu.js?v=11';
-import { dungAlbum } from './album.js?v=11';
-import { hienDan, tao } from './trang.js?v=11';
+import { XEM_THU } from './config.js?v=12';
+import { layHanhTrinh } from './data.js?v=12';
+import { dungAlbum } from './album.js?v=12';
+import { hienDan, tao } from './pages.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 const ANH_MAU = ['05', '09', '16', '03', '01']; // tạm lấy trong album khi mốc chưa có ảnh

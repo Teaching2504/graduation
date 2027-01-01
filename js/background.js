@@ -1,6 +1,6 @@
 // Nền trang: thông tin tốt nghiệp và pháo giấy.
-import { XEM_THU } from './cau-hinh.js?v=11';
-import { layTotNghiep } from './du-lieu.js?v=11';
+import { XEM_THU } from './config.js?v=12';
+import { layTotNghiep } from './data.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 const MAU = ['#F4CF6A', '#FFF6DC', '#C98F22', '#FFFFFF', '#1841C2', '#E9B94A'];

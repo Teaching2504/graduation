@@ -1,6 +1,6 @@
-import { guiLoiChuc, layLoiChucCuaToi, layTuongLoiChuc } from './du-lieu.js?v=11';
-import { thuNhoAnh } from './thu-nho-anh.js?v=11';
-import { hienDan, hoa, tao } from './trang.js?v=11';
+import { guiLoiChuc, layLoiChucCuaToi, layTuongLoiChuc } from './data.js?v=12';
+import { thuNhoAnh } from './resize-image.js?v=12';
+import { hienDan, hoa, tao } from './pages.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 const NGHIENG = ['-1.2deg', '.9deg', '-.5deg', '1.4deg'];
@@ -8,7 +8,7 @@ const NGHIENG = ['-1.2deg', '.9deg', '-.5deg', '1.4deg'];
 const KHACH_CHUNG = { ma: 'chung', goi: 'bạn', xung: 'Tuyết Trinh' };
 // Lời chúc không kèm hình thì mặt sau là một tấm trong album của Trinh, tất cả đều 800 × 533
 const HINH_SAN = ['72', '44', '12', '33', '48', '26', '62', '17'].map((n) => `photos/album/${n}.webp`);
-// Màu giấy khách chọn được, mã màu nằm trong css/trang.css
+// Màu giấy khách chọn được, mã màu nằm trong css/pages.css
 const MAU_GIAY = { hong: 'Hồng', duong: 'Xanh dương', vang: 'Vàng', la: 'Xanh lá', tim: 'Tím', cam: 'Cam đào' };
 const TEN_MAU = Object.keys(MAU_GIAY);
 const HINH_KHACH = /^data:image\/(webp|jpeg|png);base64,/;

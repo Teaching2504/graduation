@@ -1,13 +1,13 @@
-import { layThiep, layThiepChung } from './du-lieu.js?v=11';
-import { dungHanhTrinh } from './hanh-trinh.js?v=11';
-import { dungLoiChuc, dungTuongChung } from './loi-chuc.js?v=11';
-import { banPhao, dungNen } from './nen.js?v=11';
-import { batChamChu } from './cham-chu.js?v=11';
-import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './phong-bi.js?v=11';
-import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=11';
-import { batNutTai } from './tai-thu.js?v=11';
-import { dungThamDu } from './tham-du.js?v=11';
-import { capNhatThanh, moCacTrang } from './trang.js?v=11';
+import { layThiep, layThiepChung } from './data.js?v=12';
+import { dungHanhTrinh } from './journey.js?v=12';
+import { dungLoiChuc, dungTuongChung } from './wishes.js?v=12';
+import { banPhao, dungNen } from './background.js?v=12';
+import { batChamChu } from './text-touch.js?v=12';
+import { bayPhongBi, choMo, datCheDoNhapMa, mo } from './envelope.js?v=12';
+import { dienPoster, taiAnh, vuaMotDong } from './poster.js?v=12';
+import { batNutTai } from './download-letter.js?v=12';
+import { dungThamDu } from './rsvp.js?v=12';
+import { capNhatThanh, moCacTrang } from './pages.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 

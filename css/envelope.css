@@ -1,5 +1,5 @@
 /* Phong bì và chuyển động. Bên trong .phong-bi dùng đơn vị của bản thiết kế
-   (phong bì 350 x 368); js/phong-bi.js tính --k và vị trí theo màn hình. */
+   (phong bì 350 x 368); js/envelope.js tính --k và vị trí theo màn hình. */
 
 html{background:#E2B652}
 body{margin:0;color:#0B1A5C;font-family:'Be Vietnam Pro',Arial,sans-serif}

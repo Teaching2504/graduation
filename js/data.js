@@ -1,4 +1,4 @@
-import { XEM_THU } from './cau-hinh.js?v=11';
+import { XEM_THU } from './config.js?v=12';
 
 // Nơi duy nhất lấy dữ liệu thiệp. Giai đoạn 1 đọc khách mẫu trong private/
 // (không có trên GitHub Pages). Giai đoạn 3 thay bằng Firestore, giữ nguyên hàm này.

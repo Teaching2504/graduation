@@ -57,7 +57,7 @@
 .thong-tin .cho-xe strong{font-weight:700}
 .thong-tin .luu-y{margin-top:6px;font-size:23px;color:#1841C2}
 
-/* Bản sao để đo khi tải thư thành hình, xem js/tai-thu.js */
+/* Bản sao để đo khi tải thư thành hình, xem js/download-letter.js */
 .do-poster{position:absolute;left:-3000px;top:0;visibility:hidden}
 .do-poster *{transform:none!important;animation:none!important}
 

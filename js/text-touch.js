@@ -1,7 +1,7 @@
 // Hiệu ứng khi rê chuột hoặc chạm vào khối chữ "Lễ tốt nghiệp - Tuyết Trinh" trên nền.
 // Khối chữ nằm dưới các lớp khác nên không tự nhận được chạm, phải dò theo vị trí.
 
-import { banSao } from './nen.js?v=11';
+import { banSao } from './background.js?v=12';
 
 const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)');
 const NGHI = 900; // mỗi dòng nghỉ chừng này ms rồi mới chạy lại

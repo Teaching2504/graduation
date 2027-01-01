@@ -38,7 +38,7 @@
 .cot-phai .ho-ten{font-family:'Great Vibes',cursive;font-size:min(13.5vh,calc((var(--cot) - 10.5vh)/4.2));line-height:1.1;margin:.07em 0 -.16em;white-space:nowrap;color:#FFD95E;transform:rotate(-4deg);animation-delay:.15s}
 .cot-phai .nien-khoa{font-family:'Archivo Rong','Be Vietnam Pro',Arial,sans-serif;font-weight:700;font-size:min(1.15vw,2.1vh);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;animation-delay:.3s}
 .cot-phai .nien-khoa:empty{display:none}
-/* Lớp vệt sáng trùng khít lên tên, chỉ hiện khi chạm vào. Xem js/cham-chu.js */
+/* Lớp vệt sáng trùng khít lên tên, chỉ hiện khi chạm vào. Xem js/text-touch.js */
 .ho-ten::after{content:attr(data-chu);position:absolute;inset:-.3em;padding:.3em;opacity:0;color:transparent;text-shadow:none;background:linear-gradient(105deg,transparent 40%,#FFF 50%,transparent 60%) 130% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
 /* Nép dưới chữ "Trinh", tránh đuôi chữ y bên trái */
 .cot-phai .nganh{text-align:right;font-weight:600;font-size:min(1.2vw,2.2vh);line-height:1.35;animation-delay:.45s}
