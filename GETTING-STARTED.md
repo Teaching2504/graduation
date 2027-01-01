@@ -7,7 +7,7 @@ Giải nén, rồi mở Claude Code ngay trong thư mục `graduation`. Nếu b�
 ## 2. Dán câu đầu tiên
 
 ```
-Đọc CLAUDE.md và docs/YEU-CAU.md, xem các ảnh trong design/ và chạy thử design/envelope-demo.html. Tóm tắt lại cho mình bạn hiểu web này thế nào và còn thiếu gì. Sau đó làm giai đoạn 1: phong bì và poster với khách mẫu, giống hệt thiết kế. Làm xong thì chụp màn hình so với ảnh trong design/ rồi cho mình xem, chưa làm giai đoạn 2.
+Đọc CLAUDE.md và docs/REQUIREMENTS.md, xem các ảnh trong design/ và chạy thử design/envelope-demo.html. Tóm tắt lại cho mình bạn hiểu web này thế nào và còn thiếu gì. Sau đó làm giai đoạn 1: phong bì và poster với khách mẫu, giống hệt thiết kế. Làm xong thì chụp màn hình so với ảnh trong design/ rồi cho mình xem, chưa làm giai đoạn 2.
 ```
 
 ## 3. Các câu tiếp theo

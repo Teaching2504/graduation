@@ -194,7 +194,7 @@ Dòng 1 là tiêu đề cột, dòng 2 là ví dụ có STT là `VD` và phải 
 
 `STT`, `Tên hiện trên thiệp *`, `Gọi khách là *`, `Bạn xưng là *`, `Nhóm *`, `Lời nhắn riêng`, `Số người tối đa`, `Mã thiệp (tự có)`, `Link thiệp (tự có)`, `Đã gửi link`, `Tham dự`, `Ghi chú cho bạn`
 
-Viết `scripts/nhap-khach.mjs` (Node, firebase-admin, khóa ở `private/service-account.json`):
+Viết `scripts/import-guests.mjs` (Node, firebase-admin, khóa ở `private/service-account.json`):
 
 - Bỏ qua dòng chưa có tên. Sheet có sẵn 150 mã, nhiều dòng còn trống.
 - Dòng có tên nhưng thiếu cột bắt buộc: báo rõ số dòng và dừng, chưa ghi gì.
@@ -206,7 +206,7 @@ Viết `scripts/nhap-khach.mjs` (Node, firebase-admin, khóa ở `private/servic
 
 Lời nhắn chung theo nhóm nằm ở `content/group-messages.json`. Thay `{ten}`, `{goi}`, `{xung}` và viết hoa chữ đầu câu.
 
-## 6. Trang quản lý `quan-ly.html`
+## 6. Trang quản lý `admin.html`
 
 - Đăng nhập Google, chỉ tài khoản của Trinh vào được.
 - Tổng số: sẽ đến, chưa chắc, không đến, chưa trả lời, tổng số người.
