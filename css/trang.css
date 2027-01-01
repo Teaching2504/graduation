@@ -56,7 +56,7 @@ a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #18
 
 /* Lời chúc */
 .viet-chuc{box-sizing:border-box;max-width:620px;margin:0 auto 56px;padding:22px 22px 24px;background:#FFF;border:3px solid #0B1A5C;border-radius:16px;box-shadow:7px 7px 0 #D9AE4C}
-.viet-chuc label{display:block;font-weight:700;font-size:17px;line-height:1.5}
+.viet-chuc label{display:block;text-wrap:balance;font-weight:700;font-size:17px;line-height:1.5}
 .viet-chuc textarea,.viet-chuc input[type=text]{box-sizing:border-box;width:100%;margin:8px 0 0;padding:12px 14px;border:2px solid #A9B4DC;border-radius:10px;background:#FFFDF4;color:#0B1A5C;font:500 17px/1.55 'Be Vietnam Pro',Arial,sans-serif}
 .viet-chuc textarea{min-height:130px;resize:vertical}
 .viet-chuc .dem{margin:4px 0 14px;text-align:right;font-weight:500;font-size:14px}
@@ -66,17 +66,53 @@ a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #18
 .viet-chuc .ai-doc label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:600;font-size:16px;cursor:pointer}
 .viet-chuc .ai-doc input{width:22px;height:22px;margin:0;accent-color:#1841C2}
 .viet-chuc .bao{margin:12px 0 0;font-weight:600;font-size:15px;line-height:1.5}
-.tuong{columns:3 270px;column-gap:26px;margin:0;padding:8px 0 0;list-style:none}
-.la-chuc{break-inside:avoid;display:inline-block;box-sizing:border-box;width:100%;margin:0 0 28px;padding:26px 22px 18px;background:#FFF;box-shadow:0 2px 4px rgba(80,48,4,.2),0 12px 24px rgba(80,48,4,.16);rotate:var(--r)}
-.la-chuc:nth-child(3n+2){background:#EEF2FC}
-.la-chuc:nth-child(4n+3){background:#FFF3CF}
-.la-chuc:nth-child(3n){background:#FFF3C2}
+.viet-chuc textarea[data-giay]{background:var(--m);border-color:var(--d);transition:background .25s,border-color .25s}
+.chon-mau{margin:0 0 18px;padding:0;border:0}
+#cac-mau{display:grid;grid-template-columns:repeat(6,minmax(0,44px));gap:clamp(6px,1vw,10px);margin-top:8px}
+.viet-chuc .o-mau{position:relative;box-sizing:border-box;aspect-ratio:1;border:2px solid var(--d);border-radius:50%;background:var(--m);cursor:pointer;transition:transform .2s}
+.o-mau input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o-mau:has(:checked){box-shadow:0 0 0 3px #FFF,0 0 0 5px #0B1A5C}
+.o-mau:has(:checked)::after{content:"";position:absolute;left:36%;top:20%;width:18%;height:36%;border:solid #0B1A5C;border-width:0 3px 3px 0;transform:rotate(42deg);pointer-events:none}
+.o-mau:has(:focus-visible){outline:3px solid #1841C2;outline-offset:6px}
+@media (hover:hover){.o-mau:hover{transform:scale(1.1)}}
+.them-hinh{position:relative;margin:0 0 18px}
+.them-hinh .cau-hoi{margin:0;font-weight:700;font-size:17px;line-height:1.5;text-wrap:pretty}
+.them-hinh input{position:absolute;width:1px;height:1px;opacity:0}
+.viet-chuc .o-hinh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:120px;margin-top:8px;padding:14px;border:2px dashed #A9B4DC;border-radius:10px;background:#FFFDF4;font-weight:600;font-size:16px;color:#1841C2;cursor:pointer;transition:background .2s,border-color .2s}
+.o-hinh svg{width:44px;height:44px;fill:none;stroke:#1841C2;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.o-hinh:has(img:not([hidden])) svg{display:none}
+.o-hinh img{display:block;max-width:100%;max-height:260px;border-radius:8px}
+.o-hinh img[hidden]{display:none}
+@media (hover:hover){.o-hinh:hover{background:#EEF2FC;border-color:#1841C2}}
+.them-hinh input:focus-visible+.o-hinh{outline:3px solid #1841C2;outline-offset:2px}
+#bo-hinh{display:block;margin:10px auto 0}
+#bo-hinh[hidden]{display:none}
+.viet-chuc .bao:empty{display:none}
+
+/* Tường thư: mỗi lá một màu pastel, bấm vào thì lật ra mặt sau là hình */
+.tuong{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:30px 26px;margin:0;padding:8px 0 0;list-style:none}
+.la-chuc{display:grid;perspective:1200px;rotate:var(--r)}
+[data-giay="hong"]{--m:#FFDCE5;--d:#F7A8BD}
+[data-giay="duong"]{--m:#D6EBFC;--d:#93C5EE}
+[data-giay="vang"]{--m:#FFF1B8;--d:#F1CB57}
+[data-giay="la"]{--m:#D8F3DF;--d:#93D3A5}
+[data-giay="tim"]{--m:#E9DFFA;--d:#BBA2E8}
+[data-giay="cam"]{--m:#FFE0C7;--d:#F8B27F}
+.la-xoay{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1)}
+.lat .la-xoay{transform:rotateY(180deg)}
+.la-mat{grid-area:1/1;box-sizing:border-box;min-width:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:0;border-radius:6px;background:var(--m);box-shadow:0 2px 4px rgba(80,48,4,.18),0 12px 24px rgba(80,48,4,.16);cursor:pointer}
+.la-truoc{display:flex;flex-direction:column;align-items:flex-start;padding:30px 22px 16px}
+.la-truoc::before{content:"";position:absolute;left:50%;top:-11px;width:92px;height:24px;margin-left:-46px;background:var(--d);opacity:.75;transform:rotate(-2deg)}
+.la-sau{display:grid;padding:10px;transform:rotateY(180deg)}
+.la-sau img{display:block;width:100%;height:100%;min-height:0;max-height:380px;object-fit:cover;object-position:50% 30%;border-radius:3px}
+.la-mat:focus-visible,.xem-hinh:focus-visible{outline:3px solid #1841C2;outline-offset:3px}
 .la-chuc p{margin:0;font-weight:500;font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.la-chuc .ten-ky{margin-top:10px;font-family:'Great Vibes',cursive;font-size:29px;line-height:1.3;color:#1841C2;text-align:right}
-.la-chuc .nhan{display:inline-block;margin-bottom:8px;padding:2px 10px;border-radius:12px;background:#0B1A5C;color:#FFF;font-weight:700;font-size:13px}
-.la-chuc .nut{margin-top:10px}
+.la-chuc .ten-ky{align-self:flex-end;margin-top:10px;font-family:'Great Vibes',cursive;font-size:29px;line-height:1.3;color:#1841C2;text-align:right}
+.la-chuc .nhan{margin-bottom:8px;padding:2px 10px;border-radius:12px;background:#0B1A5C;color:#FFF;font-weight:700;font-size:13px}
+.chan-la{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:12px}
+.xem-hinh{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--d);color:#0B1A5C;font:700 14px 'Be Vietnam Pro',Arial,sans-serif;cursor:pointer}
 .trong{text-align:center;font-weight:600;font-size:17px}
-@media (prefers-reduced-motion:reduce){.moc,.la-chuc,.anh-dan{transition:none}.chua-toi{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.moc,.la-chuc,.la-xoay,.anh-dan{transition:none}.chua-toi{opacity:1;transform:none}}
 
 /* Ba thẻ nổi lên dưới ô nhập mã */
 .xem-ngay{display:flex;justify-content:center;gap:10px;margin-top:16px}

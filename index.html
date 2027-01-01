@@ -229,6 +229,21 @@
     <fieldset class="ai-doc">
       <legend>Ai đọc được lời chúc này?</legend>
       <label><input type="radio" name="ai-doc" value="chung" checked> Hiện cho mọi người cùng đọc</label>
+    <fieldset class="chon-mau">
+      <legend>Chọn màu lá thư</legend>
+      <div id="cac-mau"></div>
+    </fieldset>
+    <div class="them-hinh">
+      <p class="cau-hoi" id="nhan-hinh">Chèn hình ảnh chúng mình chụp cùng mà bạn thích nhất (nếu có)</p>
+      <input type="file" id="chon-hinh" accept="image/*" aria-labelledby="nhan-hinh">
+      <label class="o-hinh" for="chon-hinh">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="5"/><circle cx="16" cy="19" r="3.5"/><path d="M6 34L18 25L26 31L34 22L43 30"/></svg>
+        <img id="hinh-thu" alt="Hình bạn vừa chọn" hidden>
+        <span id="chu-hinh">Bấm để chọn hình</span>
+      </label>
+      <button type="button" class="nut phu" id="bo-hinh" hidden>Bỏ hình</button>
+      <p class="bao" id="bao-hinh" role="status"></p>
+    </div>
       <label><input type="radio" name="ai-doc" value="rieng" id="rieng"> Chỉ Tuyết Trinh đọc</label>
     </fieldset>
     <button class="nut" id="nut-gui">Gửi lời chúc</button>

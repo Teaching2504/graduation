@@ -1,4 +1,4 @@
-import { XEM_THU } from './cau-hinh.js';
+import { XEM_THU } from './cau-hinh.js?v=9';
 
 // Nơi duy nhất lấy dữ liệu thiệp. Giai đoạn 1 đọc khách mẫu trong private/
 // (không có trên GitHub Pages). Giai đoạn 3 thay bằng Firestore, giữ nguyên hàm này.
@@ -60,7 +60,7 @@ export async function layLoiChucCuaToi(ma) {
   return JSON.parse(localStorage.getItem(khoa(ma)));
 }
 
-/** loiChuc: { noiDung, kyTen, rieng } - rieng = true thì chỉ Trinh đọc được. */
+/** loiChuc: { noiDung, kyTen, rieng, hinh, giay } - hinh là { src, rong, cao } hoặc null, giay là tên màu, rieng = true thì chỉ Trinh đọc được. */
 export async function guiLoiChuc(ma, loiChuc) {
   localStorage.setItem(khoa(ma), JSON.stringify(loiChuc));
 }
